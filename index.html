@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>My 2027 planner</title>
+<meta name="claude:search" content="A 2027 year planner with a monthly calendar, daily notes and monthly priorities. A side panel tracks skills to complete and money-making goals with progress bars.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffe3f1;--card:#fff;--ink:#4a1642;--soft:#80446f;--line:#f5b5d8;--skill:#8b3fd1;--money:#c2186a;--hot:#c2186a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a0d27;--card:#3d1538;--ink:#ffe8f5;--soft:#e8b4d5;--line:#7c3a6c;--skill:#d0a2ff;--money:#ff8cc6}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2a0d27;--card:#3d1538;--ink:#ffe8f5;--soft:#e8b4d5;--line:#7c3a6c;--skill:#d0a2ff;--money:#ff8cc6}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Quicksand,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:16px}
+h1{font-size:2.4rem;font-weight:800;margin:4px 0}
+h2{font-size:1.25rem;margin:0 0 8px}
+p{color:var(--soft);margin:4px 0 12px}
+a{color:var(--skill)}
+.cols{display:grid;gap:16px}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,2fr) minmax(280px,1fr);align-items:start}.jump{display:none}}
+section{background:var(--card);border-radius:10px;padding:14px;margin-bottom:16px}
+input,textarea,button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px;min-width:0}
+textarea{width:100%;min-height:90px;resize:vertical}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--skill);outline-offset:1px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:12px}
+.months button[aria-pressed=true],.day[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal b{font-size:.8rem;color:var(--soft)}
+.day{padding:8px 0;min-height:48px}
+.day.has::after{content:"";display:block;width:6px;height:6px;border-radius:3px;background:var(--money);margin:2px auto 0}
+label{display:block;font-weight:600;margin:14px 0 4px}
+.skill{border-top:5px solid var(--skill)}.money{border-top:5px solid var(--money)}
+.add{display:flex;gap:6px}.add input{flex:1}
+.item{border-top:1px solid var(--line);padding:10px 0;margin-top:10px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;overflow-wrap:anywhere}
+.row input{width:7em}
+progress{width:100%;height:10px;accent-color:var(--money)}
+.skill input[type=range]{width:100%;accent-color:var(--skill);padding:0}
+[hidden]{display:none!important}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;color:var(--hot)}
+h1{font-size:2.6rem;text-align:center;line-height:1.6}
+h1::before,h1::after{content:"✨";display:inline-block;font-size:1.6rem;margin:0 8px;animation:twinkle 1.4s ease-in-out infinite alternate}
+@keyframes twinkle{to{transform:scale(1.4) rotate(25deg)}}
+section{border-radius:24px;border:2px solid var(--line);box-shadow:0 6px 0 var(--line)}
+button{border-radius:99px;font-weight:700;transition:transform .15s}
+button:hover{transform:translateY(-3px) scale(1.06)}button:active{transform:scale(.9)}
+.months button[aria-pressed=true],.day[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.day{border-radius:14px}.day.has::after{content:"💖";width:auto;height:auto;background:none;font-size:.7rem}
+input,textarea{border-width:2px;border-radius:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background-image:radial-gradient(circle,var(--line) 2px,transparent 3px);background-size:34px 34px;text-align:center}
+section,.item,label,textarea{text-align:left}
+#mode{display:block;margin:0 auto 10px;background:var(--card);border:2px dashed var(--hot)}
+section{border-radius:42px 18px 42px 18px;border:3px dashed var(--line);padding:20px 16px}
+section:nth-of-type(even){border-radius:18px 42px 18px 42px}
+.skill,.money{border-top-width:3px}
+h2{text-align:center}h2::before,h2::after{content:" \1F380 ";font-size:1rem}
+button{background:var(--bg);border:2px solid var(--line)}
+.day{border-radius:50% 50% 46% 46%}
+.months button{border-radius:60% 40% 55% 45%}
+input,textarea{border-radius:22px;border-style:dotted;border-color:var(--hot)}
+.item{border-top:3px dotted var(--line)}
+summary{cursor:pointer;font-weight:700;color:var(--hot)}summary::marker{content:"\1F338  "}
+.skill input[type=range]{accent-color:var(--hot)}
+:root[data-theme="light"]{--bg:#fff8d9;--card:#fff;--ink:#1d2a5c;--soft:#4c5785;--line:#8fd3f4;--skill:#6b3fd4;--money:#0b7a54;--hot:#5b34c9}
+:root[data-theme="dark"]{--bg:#15204a;--card:#202e63;--ink:#fff6d6;--soft:#c5d0ff;--line:#4f86c6;--skill:#c5a8ff;--money:#6fe3b0;--hot:#ffd34d}
+:root[data-theme="dark"] :is(.months button[aria-pressed=true],.day[aria-pressed=true]){color:#15204a}
+body{background-image:radial-gradient(circle,#ffb627 4px,transparent 5px),radial-gradient(circle,#2ec4b6 4px,transparent 5px),radial-gradient(circle,#8ed95a 4px,transparent 5px);background-size:90px 90px,130px 130px,70px 70px}
+h1{color:var(--ink);text-shadow:3px 3px 0 #ffb627}
+main section{border-color:#2ec4b6;box-shadow:0 7px 0 #2ec4b6}
+.skill{border-color:#9b72ef;box-shadow:0 7px 0 #9b72ef}.money{border-color:#4fbf55;box-shadow:0 7px 0 #4fbf55}
+aside section:last-child{border-color:#ff9f1c;box-shadow:0 7px 0 #ff9f1c}
+.months button,.day{border-width:3px}
+:is(.months button,.day):nth-of-type(5n+1){border-color:#ffb627}:is(.months button,.day):nth-of-type(5n+2){border-color:#2ec4b6}:is(.months button,.day):nth-of-type(5n+3){border-color:#8ed95a}:is(.months button,.day):nth-of-type(5n+4){border-color:#4d96ff}:is(.months button,.day):nth-of-type(5n){border-color:#9b72ef}
+input,textarea{border-color:#4d96ff}
+h1,h2,summary,.months button,.day,#mode{font-family:Chewy,cursive;letter-spacing:.5px}
+h1{font-size:3rem}h1::before{content:"\1F984"}h1::after{content:"\1F308"}
+section::before{display:block;text-align:center;font-size:2rem;content:"\1F9F8  \1F36D  \1F9C1";animation:bob 2s ease-in-out infinite alternate}
+.skill::before{content:"\1F3A8  \2B50  \1F4DA"}.money::before{content:"\1F437  \1F4B0  \1F36C"}
+@keyframes bob{to{transform:translateY(-7px) rotate(3deg)}}
+h2::before,h2::after{content:" \1F338 "}
+.wrap{position:relative;z-index:1}
+.float{position:fixed;bottom:-60px;font-size:2rem;pointer-events:none;opacity:.7;animation:rise 14s linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.float{display:none}}
+:root[data-theme="light"]{--bg:#ffe8f4;--line:#ff9fd0;--hot:#c2187a}
+:root[data-theme="dark"]{--hot:#ff8fc8}
+:root[data-theme="dark"] :is(.months button[aria-pressed=true],.day[aria-pressed=true]){color:#15204a}
+body{background-image:radial-gradient(circle,#ff6fb5 4px,transparent 5px),radial-gradient(circle,#2ec4b6 4px,transparent 5px),radial-gradient(circle,#ffb627 4px,transparent 5px)}
+h1{text-shadow:3px 3px 0 #ff9fd0}
+main section{border-color:#ff6fb5;box-shadow:0 7px 0 #ff6fb5}
+:is(.months button,.day):nth-of-type(3n+1){border-color:#ff6fb5}
+input,textarea{border-color:#ff6fb5}
+#users{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+#users button{font-family:Chewy,cursive;font-size:1.15rem;padding:8px 18px;background:var(--card);border:3px solid #ff6fb5}
+#users button[aria-pressed=true]{background:#c2187a;color:#fff}
+.lang{border-color:#4d96ff;box-shadow:0 7px 0 #4d96ff}.lang::before{content:"\1F30D  \1F4AC  \2708\FE0F"}
+select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px;max-width:75%}
+.level{display:flex;gap:10px;align-items:center;margin:4px 0;font-weight:500}.level input{width:22px;height:22px;accent-color:#c2187a}
+</style></head><body><div class="wrap">
+<h1>My 2027 planner</h1>
+<button id="mode" type="button"></button>
+<p id="status">Loading your planner…</p>
+<div id="users" role="group" aria-label="Choose whose planner"></div>
+<div class="cols" id="app" hidden>
+<main><section>
+<div class="months" id="months"></div>
+<h2 id="title"></h2>
+<div class="cal" id="cal"></div>
+<label for="dayText" id="dayLabel"></label><textarea id="dayText" placeholder="Plans for this day"></textarea>
+<label for="monthText">This month’s priorities</label><textarea id="monthText" placeholder="The things that matter most this month"></textarea>
+</section></main>
+<aside id="goals">
+<section class="skill"><h2>Skills to complete</h2>
+<div class="add"><input id="sName" aria-label="New skill" placeholder="e.g. Video editing course"><button id="sAdd">Add skill</button></div>
+<div id="skills"></div></section>
+<section class="lang"><h2>Languages</h2><div class="add"><input id="lName" aria-label="New language" list="langs" placeholder="e.g. French"><button id="lAdd">Add language</button></div>
+<datalist id="langs"><option value="English"><option value="Arabic"><option value="French"><option value="German"><option value="Spanish"><option value="Italian"><option value="Turkish"><option value="Korean"><option value="Japanese"><option value="Chinese"><option value="Russian"><option value="Sign language"></datalist>
+<div id="langList"></div></section>
+<section class="money"><h2>Money goals</h2><p id="total"></p>
+<div class="add"><input id="gName" aria-label="New money goal" placeholder="e.g. Freelance design"><button id="gAdd">Add goal</button></div>
+<div id="money"></div></section>
+<section class="skill"><h2>Money skills and courses</h2><p>Open a group and tap Add to track it. Earnings are never guaranteed.</p><div id="ideas"></div></section>
+</aside></div></div>
+<script>
+const $=id=>document.getElementById(id),names="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+const now=new Date();let month=now.getFullYear()===2027?now.getMonth():0,day=now.getFullYear()===2027?now.getDate():1;
+let data={},col=null,ready=false,timers={},chains={},shown="";
+const key=()=>"d-"+month+"-"+day;
+const people=["Yara","Mayar","Ayah"];let who=0,base="",db=null,stop=null;
+const storeKey=()=>who?"p2027-"+who:"p2027";
+function save(id){
+ const c=col,d=data,k=storeKey(),t=who+"/"+id;
+ clearTimeout(timers[t]);
+ timers[t]=setTimeout(()=>{delete timers[t];
+  if(!c){try{localStorage.setItem(k,JSON.stringify(d))}catch(e){$("status").textContent="Changes can’t be saved in this browser."}return}
+  chains[t]=(chains[t]||Promise.resolve()).then(()=>d[id]?c.doc(id).set({...d[id]}):c.doc(id).delete()).catch(()=>{$("status").textContent="A change didn’t save. Edit it again to retry."});
+ },600);
+}
+function setVal(el,v){if(document.activeElement!==el)el.value=v}
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+function calendar(){
+ $("months").replaceChildren(...names.map((n,i)=>{const b=el("button",{textContent:n,onclick(){month=i;day=1;render()}});b.setAttribute("aria-pressed",i===month);return b}));
+ $("title").textContent=new Date(2027,month,1).toLocaleString("en",{month:"long"})+" 2027";
+ const cells=["Mo","Tu","We","Th","Fr","Sa","Su"].map(d=>el("b",{textContent:d}));
+ for(let i=(new Date(2027,month,1).getDay()+6)%7;i>0;i--)cells.push(el("span",{}));
+ for(let d=1;d<=new Date(2027,month+1,0).getDate();d++){
+  const b=el("button",{textContent:d,className:"day"+(data["d-"+month+"-"+d]?" has":""),onclick(){day=d;render()}});
+  b.setAttribute("aria-pressed",d===day);cells.push(b)}
+ $("cal").replaceChildren(...cells);
+ $("dayLabel").textContent=new Date(2027,month,day).toLocaleDateString("en",{weekday:"long",month:"long",day:"numeric"});
+ setVal($("dayText"),data[key()]?.text||"");setVal($("monthText"),data["m-"+month]?.text||"");
+}
+function totals(){
+ const g=Object.keys(data).filter(k=>k[0]==="g").map(k=>data[k]);
+ $("total").textContent="Earned "+g.reduce((a,x)=>a+x.have,0).toLocaleString()+" of "+g.reduce((a,x)=>a+x.target,0).toLocaleString();
+}
+function goal(id){
+ const x=data[id],box=el("div",{className:"item"});let armed=false;
+ const del=el("button",{textContent:"Remove",onclick(){if(!armed){armed=true;del.textContent="Tap again to remove";return}delete data[id];save(id);goals(true)}});
+ box.append(el("div",{className:"row"},el("strong",{textContent:x.name}),del));
+ if(id[0]==="l"){
+  const all=["A1 Beginner","A2 Elementary","B1 Intermediate","B2 Upper intermediate","C1 Advanced","C2 Mastery"];
+  const done=x.done||all.map(v=>v.slice(0,2)).slice(0,Math.max(0,all.findIndex(v=>v.startsWith(x.lv))));
+  const count=el("span",{textContent:done.length+" of 6 levels done"});
+  box.append(...all.map(v=>{const c=v.slice(0,2),t=el("input",{type:"checkbox",checked:done.includes(c),onchange(){
+    const i=done.indexOf(c);if(t.checked&&i<0)done.push(c);if(!t.checked&&i>=0)done.splice(i,1);
+    data[id].done=[...done];count.textContent=done.length+" of 6 levels done";save(id)}});
+   return el("label",{className:"level"},t,v)}),count);
+ }else if(id[0]==="s"){
+  const note=el("span",{textContent:x.p+"% done"});
+  const r=el("input",{type:"range",min:0,max:100,step:5,value:x.p,ariaLabel:"Progress on "+x.name,oninput(){data[id].p=+r.value;note.textContent=r.value+"% done";save(id)}});
+  box.append(r,note);
+ }else{
+  const bar=el("progress",{max:x.target||1,value:x.have});
+  const field=(f,label)=>{const i=el("input",{type:"number",min:0,inputMode:"decimal",value:x[f]||"",placeholder:"0",oninput(){data[id][f]=Math.max(0,+i.value||0);bar.max=data[id].target||1;bar.value=data[id].have;totals();save(id)}});return el("div",{className:"row"},el("span",{textContent:label}),i)};
+  box.append(field("target","Target"),field("have","Earned so far"),bar);
+ }
+ return box;
+}
+function goals(force){
+ const ids=Object.keys(data).filter(k=>"slg".includes(k[0])).sort();
+ totals();
+ const sig=JSON.stringify(ids);
+ if(!force&&sig===shown&&$("goals").contains(document.activeElement))return;
+ shown=sig;
+ for(const [t,target,empty] of [["s","skills","Add the first skill you want to finish."],["g","money","Add the first way you want to earn."],["l","langList","Add the first language you want to learn."]]){
+  const list=ids.filter(k=>k[0]===t).map(goal);
+  $(target).replaceChildren(...(list.length?list:[el("p",{textContent:empty})]));
+ }
+}
+function render(){calendar();goals()}
+function add(t,input,extra){
+ const name=$(input).value.trim();if(!name)return;
+ const id=t+"-"+Date.now();data[id]={name,...extra};$(input).value="";save(id);goals(true);
+}
+$("sAdd").onclick=()=>add("s","sName",{p:0});
+$("lAdd").onclick=()=>add("l","lName",{lv:"A1"});
+$("gAdd").onclick=()=>add("g","gName",{target:0,have:0});
+for(const [i,f] of [["sName","sAdd"],["gName","gAdd"],["lName","lAdd"]])$(i).onkeydown=e=>{if(e.key==="Enter")$(f).click()};
+function text(input,idFn){$(input).oninput=()=>{const id=idFn(),v=$(input).value;if(v)data[id]={text:v};else delete data[id];save(id);if(id[0]==="d")$("cal").querySelector("[aria-pressed=true]").classList.toggle("has",!!v)}}
+text("dayText",key);text("monthText",()=>"m-"+month);
+function show(msg){ready=true;$("app").hidden=false;$("status").textContent=msg;render()}
+const ideas={
+"Tech":["Web development (freeCodeCamp)","Python programming (CS50)","Data analysis (Google certificate)","IT support (Google certificate)","Cybersecurity (Google certificate)","Cloud computing (AWS Skill Builder)","AI tools and automation","App development"],
+"Creative":["Graphic design (Canva Design School)","Video editing","UX design (Google certificate)","Photography","Copywriting","Animation","Voice-over work"],
+"Business and online":["Digital marketing (HubSpot Academy)","Social media management (Meta Blueprint)","SEO (Semrush Academy)","Sales","Bookkeeping","Project management (Google certificate)","Virtual assistant work","E-commerce store","Translation","Online tutoring"],
+"Hands-on and local":["Electrician training","Plumbing training","Welding","Barbering or hairdressing","Nail or makeup artistry","Baking and catering","Sewing and alterations","Personal training certificate","Cleaning service","Pet sitting and dog walking","Driving or delivery work"],
+"More tech":["Game development","WordPress websites","Database and SQL","Software testing","Computer and phone repair","Networking (Cisco)","3D modelling and printing","Drone piloting licence"],
+"More creative":["Illustration","Music production","Podcast editing","Interior design","Fashion design","Jewellery making","Candle and soap making","Content creation"],
+"Money and office":["Accounting","Payroll","Tax preparation","Human resources","Data entry","Transcription","Proofreading","Real estate licence","Insurance agent licence","Event planning"],
+"Health and care":["First aid and CPR","Childcare","Elder care","Nursing assistant","Phlebotomy","Pharmacy technician","Medical coding","Dental assistant","Massage therapy","Fitness or yoga instructor"],
+"Trades and services":["Carpentry","Solar panel installation","Air conditioning and refrigeration","Car mechanics","Painting and decorating","Tiling","Gardening and landscaping","Security guard training","Commercial driving licence","Dog grooming","Cake decorating","Barista training"]};
+$("ideas").replaceChildren(...Object.entries(ideas).map(([group,list])=>el("details",{className:"item"},el("summary",{textContent:group}),...list.map(name=>{
+ const b=el("button",{textContent:"Add",ariaLabel:"Add "+name,onclick(){
+  if(!Object.keys(data).some(k=>k[0]==="s"&&data[k].name===name)){const id="s-"+Date.now();data[id]={name,p:0};save(id);goals(true)}
+  b.textContent="Added";setTimeout(()=>b.textContent="Add",1500)}});
+ return el("div",{className:"row item"},el("span",{textContent:name}),b)}))));
+function party(x,y,n){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ for(let i=0;i<n;i++){
+  const s=el("span",{textContent:["💖","✨","🌸","🎀","⭐","💸"][i%6],ariaHidden:"true"});
+  s.style.cssText="position:fixed;pointer-events:none;z-index:9;left:"+x+"px;top:"+y+"px";document.body.append(s);
+  s.animate([{transform:"none",opacity:1},{transform:"translate("+(Math.random()*260-130)+"px,"+(Math.random()*260-180)+"px) rotate("+(Math.random()*360)+"deg) scale(1.6)",opacity:0}],{duration:1100,easing:"ease-out"}).onfinish=()=>s.remove();
+ }
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!/Remove|again/.test(b.textContent)){const r=b.getBoundingClientRect();party(r.x+r.width/2,r.y,/Add/.test(b.textContent)?18:6)}},true);
+document.addEventListener("change",e=>{const t=e.target,bar=t.closest(".item")?.querySelector("progress");if((t.type==="range"&&+t.value===100)||(bar&&bar.value>=bar.max&&bar.value>0))party(innerWidth/2,innerHeight/2,48)});
+const root=document.documentElement;
+function theme(t){root.dataset.theme=t;$("mode").textContent=t==="dark"?"\u2600\uFE0F Light mode":"\uD83C\uDF19 Dark mode"}
+let saved=null;try{saved=localStorage.getItem("p2027theme")}catch(e){}
+theme(saved||root.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("mode").onclick=()=>{theme(root.dataset.theme==="dark"?"light":"dark");try{localStorage.setItem("p2027theme",root.dataset.theme)}catch(e){}};
+["\uD83C\uDF88","\uD83E\uDD8B","\uD83C\uDF80","\u2B50","\uD83C\uDF53","\uD83C\uDF88"].forEach((c,i)=>{const s=el("span",{textContent:c,className:"float",ariaHidden:"true"});s.style.left=(5+i*17)+"%";s.style.animationDelay=i*2.3+"s";document.body.append(s)});
+function local(){data={};try{data=JSON.parse(localStorage.getItem(storeKey()))||{}}catch(e){}show(people[who]+"’s planner, saved in this browser only.")}
+function open_(){
+ if(stop){stop();stop=null}
+ document.activeElement?.blur();data={};shown="";ready=false;$("app").hidden=true;$("status").textContent="Loading "+people[who]+"’s planner…";
+ $("users").replaceChildren(...people.map((n,i)=>{const b=el("button",{textContent:"\uD83D\uDC67 "+n,onclick(){if(i!==who){who=i;try{localStorage.setItem("p2027who",i)}catch(e){}open_()}}});b.setAttribute("aria-pressed",i===who);return b}));
+ if(!db){col=null;return local()}
+ const w=who;col=db.collection(who?base+"/lists/"+people[who].toLowerCase():base);
+ const slow=setTimeout(()=>{if(w===who&&!ready)$("status").textContent="Still loading. Check your connection."},10000);
+ stop=col.onSnapshot(snap=>{
+  if(w!==who||(!ready&&snap.metadata?.fromCache&&!snap.docs.length))return;
+  const next={};snap.docs.forEach(d=>next[d.id]={...d.data()});
+  for(const t in timers){const [o,id]=t.split("/");if(+o===w){if(data[id])next[id]=data[id];else delete next[id]}}
+  data=next;clearTimeout(slow);
+  if(ready)render();else show("This is "+people[w]+"’s planner. Changes save automatically.");
+ },()=>{clearTimeout(slow);$("status").textContent="This planner couldn’t load. Close it and open it again."});
+}
+try{who=+localStorage.getItem("p2027who")||0}catch(e){}
+(async()=>{
+ try{
+  const d=window.claude&&await claude.use("db"),user=d&&await claude.use("user");
+  if(user){base="data/users/"+await user.id();db=d}
+ }catch(e){}
+ open_();
+})();
+</script></body></html>
