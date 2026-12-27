@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dream Life • 2027</title><style>
+*{box-sizing:border-box} :root{--bg:#fff3f8;--panel:#fffafd;--ink:#50334f;--muted:#806b82;--accent:#c34589;--line:#efd3e3;--soft:#ffe0ee;--lav:#e8dcff;--mint:#d7f3e9;--shadow:0 8px 25px #ad66851c;--input:#fff} [data-theme=dark]{--bg:#211827;--panel:#302437;--ink:#fce9f5;--muted:#c5acc5;--accent:#ff91c5;--line:#59405a;--soft:#4d3047;--lav:#403454;--mint:#28473f;--shadow:0 8px 25px #100b1480;--input:#271d2d}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Trebuchet MS',system-ui,sans-serif;transition:background .35s,color .35s;background-image:radial-gradient(var(--line) 1.5px,transparent 1.5px);background-size:24px 24px}button,input,select,textarea{font:inherit;color:inherit}button,select,input[type=checkbox]{cursor:pointer}button{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:8px 13px;transition:transform .18s,background .18s}button:hover{transform:translateY(-2px);background:var(--soft)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.primary{background:var(--accent);color:var(--bg);font-weight:bold}.wrap{max-width:1280px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.brand{font-weight:bold;color:var(--accent);letter-spacing:2px}.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--soft),var(--lav),var(--mint));border:1px solid var(--line);border-radius:30px;padding:28px;margin:16px 0;box-shadow:var(--shadow)}h1{font-size:clamp(32px,6vw,66px);line-height:1.1;margin:8px 0;font-family:Georgia,serif;font-style:italic}h2{font-size:23px;margin:0 0 12px}h3{font-size:17px;margin:0 0 8px}.muted,small{color:var(--muted)}.spark{position:absolute;right:6%;top:8%;font-size:55px;animation:float 3s ease-in-out infinite;pointer-events:none}@keyframes float{50%{transform:translateY(9px) rotate(10deg)}}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.stat{border-radius:18px;background:var(--panel);padding:10px 16px;min-width:105px}.stat b{display:block;font-size:22px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:23px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px;min-width:0}.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.nav button.active{background:var(--soft);border-color:var(--accent);font-weight:bold}.bar{height:9px;border-radius:10px;background:var(--line);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--accent);border-radius:10px;transition:width .4s}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.day{padding:8px 2px;min-height:45px;border-radius:12px;position:relative}.day.selected{background:var(--accent);color:var(--bg)}.day.done:after{content:'•';position:absolute;bottom:0;left:45%}.weekday{text-align:center;font-size:12px;color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.task{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line)}.task input{width:19px;height:19px;accent-color:var(--accent);flex-shrink:0}.task.checked span{text-decoration:line-through;color:var(--muted)}.task span{flex:1}.tag{font-size:11px;background:var(--soft);padding:3px 8px;border-radius:12px}.field{width:100%;border:1px solid var(--line);background:var(--input);border-radius:12px;padding:10px;margin:5px 0}textarea{resize:vertical;min-height:85px}.goal{padding:12px;background:var(--soft);border-radius:16px;margin:10px 0}.goal:nth-child(3n){background:var(--lav)}.goal:nth-child(3n+1){background:var(--mint)}input[type=range]{width:100%;accent-color:var(--accent)}.chips{display:flex;flex-wrap:wrap;gap:8px}.confetti{position:fixed;top:-25px;z-index:100;pointer-events:none;animation:fall 1.8s ease-in forwards;font-size:23px}@keyframes fall{to{transform:translateY(105vh) rotate(400deg);opacity:0}}.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:12px}.danger{color:var(--accent)}@media(max-width:850px){.layout{grid-template-columns:1fr}.wrap{padding:12px}.spark{font-size:30px}.panel{padding:14px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}@media print{button,.nav,.spark{display:none}.layout{display:block}.panel{break-inside:avoid}body{background:white;color:black}}
+</style></head><body><div class="wrap"><div class="top"><div class="brand">✿ DREAM CLUB · 2027</div><div class="chips"><button id="theme">☾ Dark mode</button><button id="export">↓ Backup</button><button id="import">↑ Restore</button><input type="file" id="file" accept="application/json" hidden></div></div><header class="hero"><div class="spark">🎀</div><small>MY YEAR OF GROWTH</small><h1>Dream Life 2027</h1><div>Faith · Fortune · Learning · Self-love ✨</div><div class="stats"><div class="stat"><small>⭐ Total XP</small><b id="xp">0</b></div><div class="stat"><small>🌷 Level</small><b id="level">1</b></div><div class="stat"><small>🔥 Streak</small><b id="streak">0</b></div><div class="stat"><small>🎯 Year progress</small><b id="yearpct">0%</b></div></div><div class="bar"><i id="yearbar"></i></div></header><div class="layout"><main><section class="panel"><div class="row"><h2 id="monthtitle"></h2><div class="chips"><button id="prev">‹</button><button id="next">›</button></div></div><div id="months" class="nav"></div><div id="calendar" class="calendar"></div></section><section class="panel"><div class="row"><h2 id="daytitle">Daily planner</h2><button id="today">Today / start</button></div><div class="row"><small id="count"></small><button id="celebrate">🎉 Celebrate</button></div><div class="bar"><i id="daybar"></i></div><div id="tasks"></div><form id="addtask" class="row"><input class="field" id="taskname" placeholder="Add a task for this day…" required style="flex:1;min-width:120px"><select id="taskcat" class="field" style="width:auto"></select><button class="primary">+ Task</button></form></section><section class="panel"><h2>📝 Daily journal</h2><textarea id="journal" class="field" placeholder="Gratitude, thoughts, wins, tomorrow's priorities…"></textarea><small>Saved for the selected day.</small></section><section class="panel"><h2>🌙 Monthly reflection</h2><textarea id="reflection" class="field" placeholder="What worked? What can I improve next month?"></textarea></section></main><aside><section class="panel"><h2>💖 Dream goals</h2><small>Year-long goals · adjust progress as you go</small><div id="goals"></div><form id="addgoal"><input id="goalname" class="field" placeholder="New goal…" required><button class="primary">+ Goal</button></form></section><section class="panel"><h2>💰 Money garden</h2><small>Income target (EGP)</small><input id="target" class="field" type="number" min="1"><small>Earned in 2027 (EGP)</small><input id="earned" class="field" type="number" min="0"><div class="bar"><i id="moneybar"></i></div><div id="moneytext"></div><form id="addincome" class="row"><input id="income" class="field" type="number" min="1" placeholder="New income EGP" required style="flex:1;min-width:90px"><button>+ Earned</button></form></section><section class="panel"><h2>🌟 Weekly focus</h2><textarea id="focus" class="field" placeholder="Three priorities for this week…"></textarea><small>Saved for the selected week (Monday–Sunday).</small></section><section class="panel"><h2>🏆 Milestones</h2><div id="badges"></div></section></aside></div><div class="foot">Made for a joyful 2027 ✿ Progress is saved in this browser. Back up regularly.</div></div>
+<script>
+const $=id=>document.getElementById(id), months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const cats=['🌙 Faith','💗 Self-care','🌱 Health','📚 Learning','💻 Career','💰 Income','🏡 Home'];
+const routines=[['🌙 Fajr prayer',0],['🌙 Dhuhr prayer',0],['🌙 Asr prayer',0],['🌙 Maghrib prayer',0],['🌙 Isha prayer',0],['📖 Quran: one page',0],['🤲 Memorize/review 3 hadiths',0],['💧 Drink water regularly',2],['🥗 Balanced meals',2],['🚶 Move or stretch',2],['🛌 Sleep 7–9 hours (adults)',2],['🧼 Hygiene & skincare',1],['🌸 Rest / something enjoyable',1],['🧹 Tidy room & essentials',6],['🗣️ English practice',3],['💻 Technical skill practice',4],['💰 Income-building action',5],['📝 Plan tomorrow & reflect',1]];
+const initialGoals=[['🌙 Quran & hadith memorization',0],['🕌 Consistent worship',0],['💻 Build job-ready technical skills',0],['💼 Secure a higher-paying role',0],['💰 Build freelance income',0],['🗣️ English toward C1',0],['🇩🇪 German A1 → A2',0],['🌍 French, Spanish & Italian basics',0],['🤟 Egyptian sign language',0],['🌸 Fitness & self-care',0],['📚 Reading & personal growth',0]];
+const fresh=()=>({days:{},goals:initialGoals.map(x=>[...x]),target:240000,earned:0,theme:'light',months:{},weeks:{}});let dreamKey='dream2027';let s=fresh(),storageOK=true;try{let raw=localStorage.getItem('dream2027');if(raw)s=JSON.parse(raw)}catch(e){storageOK=false}function save(){try{localStorage.setItem(dreamKey,JSON.stringify(s))}catch(e){storageOK=false;document.querySelector('.foot').textContent='Local saving unavailable. Use Backup to keep your progress.'}}
+let now=new Date(),m=now.getFullYear()===2027?now.getMonth():0,d=now.getFullYear()===2027?now.getDate():1;const key=(m,d)=>`2027-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const date=()=>key(m,d);const days=()=>new Date(2027,m+1,0).getDate();function daydata(k){return s.days[k]??=( {checks:{},extra:[],journal:''} )}function weekkey(){let a=new Date(2027,m,d);a.setDate(a.getDate()-(a.getDay()+6)%7);return a.getFullYear()+'-'+(a.getMonth()+1)+'-'+a.getDate()}
+function list(k){let v=daydata(k);return [...routines.map(([name,cat],i)=>({name,cat,id:'r'+i})),...v.extra]}
+function el(tag,txt,cls){let a=document.createElement(tag);if(txt!==undefined)a.textContent=txt;if(cls)a.className=cls;return a}function btn(txt,fn){let b=el('button',txt);b.type='button';b.onclick=fn;return b}function sure(e){const b=e.currentTarget;if(b.dataset.armed){delete b.dataset.armed;b.textContent=b.dataset.label;return true}b.dataset.armed=1;b.dataset.label=b.textContent;b.textContent='Tap again to confirm';setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.textContent=b.dataset.label}},3000);return false}function burst(){for(let i=0;i<25;i++){let a=el('span',['🎀','✨','🌸','⭐','💖'][i%5],'confetti');a.style.left=Math.random()*100+'vw';a.style.animationDelay=Math.random()*.5+'s';document.body.append(a);setTimeout(()=>a.remove(),2500)}}
+function theme(){document.documentElement.dataset.theme=s.theme;$('theme').textContent=s.theme==='dark'?'☀ Light mode':'☾ Dark mode'}$('theme').onclick=()=>{s.theme=s.theme==='dark'?'light':'dark';theme();save()};
+function renderCal(){ $('monthtitle').textContent=months[m]+' 2027';$('months').replaceChildren();months.forEach((n,i)=>{let b=btn(n.slice(0,3),()=>{m=i;d=Math.min(d,days());render()});if(i===m)b.className='active';$('months').append(b)});let c=$('calendar');c.replaceChildren();['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(n=>c.append(el('div',n,'weekday')));let offset=(new Date(2027,m,1).getDay()+6)%7;for(let i=0;i<offset;i++)c.append(el('div'));for(let i=1;i<=days();i++){let k=key(m,i),b=btn(i,()=>{d=i;render()});b.className='day'+(i===d?' selected':'')+(s.days[k]&&Object.values(s.days[k].checks).some(Boolean)?' done':'');c.append(b)}}
+function stats(){let total=0,active=new Set();for(let [k,v] of Object.entries(s.days)){let n=Object.values(v.checks).filter(Boolean).length;total+=n;if(n)active.add(k)}$('xp').textContent=total*10;$('level').textContent=1+Math.floor(total/20);let a=new Date(2027,m,d),st=0;while(active.has(key(a.getMonth(),a.getDate()))&&a.getFullYear()===2027){st++;a.setDate(a.getDate()-1)}$('streak').textContent=st;let pct=Math.round(active.size/365*100);$('yearpct').textContent=pct+'%';$('yearbar').style.width=pct+'%';let v=daydata(date()),ls=list(date()),n=ls.filter(t=>v.checks[t.id]).length;$('count').textContent=`${n} / ${ls.length} tasks completed`;$('daybar').style.width=100*n/ls.length+'%';$('badges').replaceChildren(...[[1,'🌱 First step'],[10,'🌷 Ten tasks'],[50,'⭐ Fifty tasks'],[100,'👑 Century club']].map(([n,t])=>el('div',(total>=n?'✓ ':'🔒 ')+t)));}
+function renderTasks(){let v=daydata(date());$('daytitle').textContent=`${months[m]} ${d} · Daily planner`;$('tasks').replaceChildren();list(date()).forEach(t=>{let row=el('label',undefined,'task'+(v.checks[t.id]?' checked':'')),cb=el('input');cb.type='checkbox';cb.checked=!!v.checks[t.id];cb.onchange=()=>{v.checks[t.id]=cb.checked;row.classList.toggle('checked',cb.checked);save();stats();renderCal();if(cb.checked&&list(date()).every(x=>v.checks[x.id]))burst()};row.append(cb,el('span',t.name),el('small',cats[t.cat].split(' ')[0]));if(t.id.startsWith('e')){let b=btn('×',()=>{v.extra=v.extra.filter(x=>x.id!==t.id);delete v.checks[t.id];save();renderTasks();stats()});b.setAttribute('aria-label','Remove task');row.append(b)}$('tasks').append(row)});$('journal').value=v.journal;$('reflection').value=s.months[m]||'';$('focus').value=s.weeks[weekkey()]||'';stats()}
+function renderGoals(){let g=$('goals');g.replaceChildren();s.goals.forEach(([name,p],i)=>{let box=el('div',undefined,'goal'),r=el('div',undefined,'row'),val=el('small',p+'%');r.append(el('b',name),val);let range=el('input');range.type='range';range.min=0;range.max=100;range.step=5;range.value=p;range.oninput=()=>{s.goals[i][1]=+range.value;val.textContent=range.value+'%';save()};let del=btn('Remove',()=>{if(sure(event)){s.goals.splice(i,1);save();renderGoals()}});box.append(r,range,del);g.append(box)})}
+function money(){ $('target').value=s.target;$('earned').value=s.earned;let p=Math.round(100*s.earned/Math.max(1,s.target));$('moneybar').style.width=Math.min(100,p)+'%';$('moneytext').textContent=p+'% of target · '+Math.max(0,s.target-s.earned).toLocaleString()+' EGP remaining'}function render(){theme();renderCal();renderTasks();renderGoals();money();save()}
+$('prev').onclick=()=>{if(m>0){m--;d=Math.min(d,days());render()}};$('next').onclick=()=>{if(m<11){m++;d=Math.min(d,days());render()}};$('today').onclick=()=>{let n=new Date();m=n.getFullYear()===2027?n.getMonth():0;d=n.getFullYear()===2027?n.getDate():1;render()};$('celebrate').onclick=burst;cats.forEach((n,i)=>{let o=el('option',n);o.value=i;$('taskcat').append(o)});
+$('addtask').onsubmit=e=>{e.preventDefault();let name=$('taskname').value.trim();if(!name)return;daydata(date()).extra.push({name,cat:+$('taskcat').value,id:'e'+Date.now()});$('taskname').value='';save();renderTasks()};$('addgoal').onsubmit=e=>{e.preventDefault();let n=$('goalname').value.trim();if(n){s.goals.push([n,0]);$('goalname').value='';save();renderGoals()}};
+$('journal').oninput=()=>{daydata(date()).journal=$('journal').value;save()};$('reflection').oninput=()=>{s.months[m]=$('reflection').value;save()};$('focus').oninput=()=>{s.weeks[weekkey()]=$('focus').value;save()};$('target').onchange=()=>{s.target=Math.max(1,+$('target').value||1);save();money()};$('earned').onchange=()=>{s.earned=Math.max(0,+$('earned').value||0);save();money()};$('addincome').onsubmit=e=>{e.preventDefault();s.earned+=+$('income').value;$('income').value='';save();money();burst()};
+$('export').onclick=()=>{let a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.download='DreamLife2027-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('import').onclick=event=>{if(sure(event))$('file').click()};$('file').onchange=async()=>{try{let v=JSON.parse(await $('file').files[0].text());if(!v.days||!Array.isArray(v.goals)||!v.months||!v.weeks)throw Error();s=v;render()}catch(e){alert('Invalid backup file.')} $('file').value=''};render();if(!storageOK)document.querySelector('.foot').textContent='Local saving unavailable. Use Backup to keep your progress.';
+</script><link href="https://fonts.googleapis.com/css2?family=Chewy&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f8;--line:#ffb3d9;--accent:#c2187a;--ink:#3b2462}
+[data-theme=dark]{--bg:#15204a;--panel:#202e63;--ink:#fff6d6;--muted:#c5d0ff;--line:#4f86c6;--accent:#ff8fc8;--soft:#4b2f6b;--lav:#34377a;--mint:#1f5560;--input:#19265a}
+body{font-family:Quicksand,'Trebuchet MS',sans-serif;background-image:radial-gradient(#ff6fb5 4px,transparent 5px),radial-gradient(#2ec4b6 4px,transparent 5px),radial-gradient(#ffb627 4px,transparent 5px);background-size:90px 90px,130px 130px,70px 70px}
+h1,h2,h3,button,.brand{font-family:Chewy,cursive}h1{font-style:normal}
+.panel{border:3px dashed #ff6fb5;border-radius:42px 18px;box-shadow:0 7px 0 #ff6fb5}
+.panel:nth-of-type(even){border-color:#2ec4b6;box-shadow:0 7px 0 #2ec4b6;border-radius:18px 42px}
+aside .panel:nth-of-type(3){border-color:#9b72ef;box-shadow:0 7px 0 #9b72ef}
+button{border-width:3px;border-radius:99px}button:active{transform:scale(.9)}
+.day{border-radius:50% 50% 45% 45%}.day:nth-of-type(3n){border-color:#ffb627}.day:nth-of-type(3n+1){border-color:#2ec4b6}
+textarea,#target,#earned{display:none}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;width:100%}
+.picks .on{background:var(--accent);color:var(--bg)}
+.hearts button{border:0;background:none;padding:2px;font-size:20px}
+canvas{width:100%;aspect-ratio:3/2;background:#fff;border:3px dotted #9b72ef;border-radius:24px;touch-action:none;cursor:crosshair}
+.jar{height:120px;width:110px;margin:8px auto;border:4px solid #2ec4b6;border-radius:20px 20px 45px 45px;display:flex;align-items:flex-end;overflow:hidden}
+.jar i{display:block;width:100%;background:repeating-linear-gradient(45deg,#ffcf4d 0 10px,#ffb627 10px 20px);transition:height .6s}
+.old{white-space:pre-wrap;font-size:13px}
+</style>
+<script>
+(()=>{
+const box=(after)=>{const b=el('div');after.after(b);return b};
+const chips=(opts,on,tap)=>{const w=el('div',undefined,'picks');opts.forEach(o=>{const b=btn(o,()=>tap(o));const is=on.includes(o);b.className=is?'on':'';b.setAttribute('aria-pressed',is);w.append(b)});return w};
+const flip=(a,o,max=99)=>a.includes(o)?a.filter(x=>x!==o):a.length<max?[...a,o]:a;
+const hearts=(count,filled,name,set)=>{const w=el('div',undefined,'hearts');for(let i=1;i<=count;i++){const b=btn(i<=filled?'💖':'🤍',()=>set(i===filled?i-1:i));b.setAttribute('aria-label',name+' '+i+' of '+count);w.append(b)}return w};
+const old=t=>t?el('p','💌 Saved words: '+t,'old'):'';
+const j=box($('journal')),r=box($('reflection')),f=box($('focus'));
+// drawing pad
+const pad=el('canvas');pad.width=360;pad.height=240;pad.setAttribute('aria-label','Drawing pad');
+const c=pad.getContext('2d');let pen='#e83e8c',size=5,down=false,shown='';
+const at=e=>{const q=pad.getBoundingClientRect();return[(e.clientX-q.left)*360/q.width,(e.clientY-q.top)*240/q.height]};
+const line=e=>{c.lineTo(...at(e));c.strokeStyle=pen;c.lineWidth=size;c.lineCap=c.lineJoin='round';c.stroke()};
+pad.onpointerdown=e=>{down=true;shown=date();pad.setPointerCapture(e.pointerId);c.beginPath();c.moveTo(...at(e));line(e)};
+pad.onpointermove=e=>{if(down)line(e)};
+pad.onpointerup=pad.onpointercancel=()=>{if(!down)return;down=false;daydata(shown).draw=pad.toDataURL();save()};
+function load(){const k=date(),src=daydata(k).draw;c.clearRect(0,0,360,240);if(src){const i=new Image();i.onload=()=>{if(date()===k)c.drawImage(i,0,0)};i.src=src}}
+const tools=el('div',undefined,'picks');
+[['🩷','#e83e8c'],['💜','#8b5cf6'],['💙','#2f80ed'],['💚','#1fa971'],['🧡','#f2881d'],['🖤','#333333'],['🧽 Eraser','#ffffff']].forEach(([t,col])=>tools.append(btn(t,()=>{pen=col;size=col==='#ffffff'?22:5})));
+tools.append(btn('🗑 Clear',()=>{if(sure(event)){c.clearRect(0,0,360,240);delete daydata(date()).draw;save()}}));
+const moods=el('div');j.append(el('h3','How do I feel?'),moods,el('h3','Draw my day 🖍'),pad,tools);
+function day(){const v=daydata(date());
+ moods.replaceChildren(chips(['😍','😊','😌','😴','😢','😠'],v.mood?[v.mood]:[],o=>{v.mood=v.mood===o?'':o;save();day()}),el('h3','Thankful for'),chips(['👨‍👩‍👧 Family','👭 Friends','🤲 Faith','🍓 Food','☀️ Sunshine','🏆 A win','🐱 Pets','🛌 Rest'],v.thanks||[],o=>{v.thanks=flip(v.thanks||[],o);save();day()}),old(v.journal))}
+const wishes=['📚 Study','🤲 Quran','💻 Skills','💰 Earn','🗣️ Languages','🏃‍♀️ Move','🌸 Self-care','😴 Sleep','🧹 Tidy','👭 Family time'];
+function month(){s.stars??={};s.mpicks??={};r.replaceChildren(el('h3','Rate my month'),hearts(5,s.stars[m]||0,'Month rating',n=>{s.stars[m]=n;save();month()}),el('h3','Improve next month'),chips(wishes,s.mpicks[m]||[],o=>{s.mpicks[m]=flip(s.mpicks[m]||[],o);save();month()}),old(s.months[m]))}
+function week(){s.picks??={};const k=weekkey();f.replaceChildren(el('small','Pick up to three'),chips(wishes,s.picks[k]||[],o=>{s.picks[k]=flip(s.picks[k]||[],o,3);save();week()}),old(s.weeks[k]))}
+const tasks=renderTasks;renderTasks=()=>{tasks();day();load();month();week()};
+// sticker pickers instead of typing
+const picker=(form,title,opts,add)=>{form.className='';form.onsubmit=e=>e.preventDefault();const d=el('details'),sum=el('summary',title);d.append(sum,chips(opts,[],add));form.replaceChildren(d)};
+picker($('addtask'),'➕ Add a task sticker',['📚 Study session','🎨 Draw or craft','📖 Read 10 pages','🛍 Shopping','👭 Call a friend','🍳 Cook a meal','💼 Job application','🧺 Laundry','🩺 Appointment','🚶‍♀️ Walk outside'],o=>{const v=daydata(date());if(!v.extra.some(x=>x.name===o))v.extra.push({name:o,cat:0,id:'e'+Date.now()});save();renderTasks()});
+picker($('addgoal'),'➕ Add a dream sticker',['✈️ Travel','🚗 Learn to drive','🎨 Art course','🧁 Baking business','🛒 Online shop','📸 Photography','🏊‍♀️ Swimming','🐷 Savings','🎓 Certificate','🏡 Dream room'],o=>{if(!s.goals.some(g=>g[0]===o))s.goals.push([o,0]);save();renderGoals()});
+renderGoals=()=>{$('goals').replaceChildren(...s.goals.map(([name,p],i)=>{const g=el('div',undefined,'goal');g.append(el('b',name),hearts(10,Math.round(p/10),name,n=>{s.goals[i][1]=n*10;save();renderGoals();if(n===10)burst()}),el('small',p+'% '),btn('Remove',()=>{if(sure(event)){s.goals.splice(i,1);save();renderGoals()}}));return g}))};
+// money jar
+const jar=el('div',undefined,'jar'),fill=el('i');jar.append(fill);$('moneybar').parentNode.before(jar);
+const goalPick=box($('target'));
+const coins=$('addincome');coins.onsubmit=e=>e.preventDefault();coins.className='picks';
+coins.replaceChildren(el('small','Tap coins to add what you earned (EGP)'),...[50,100,500,1000,5000,-50,-500].map(n=>btn((n>0?'🪙 +':'↩ ')+n,()=>{s.earned=Math.max(0,s.earned+n);save();money();if(n>0)burst()})));
+const cash=money;money=()=>{cash();fill.style.height=Math.min(100,100*s.earned/Math.max(1,s.target))+'%';goalPick.replaceChildren(chips(['50,000','120,000','240,000','500,000'],[s.target.toLocaleString('en-US')],o=>{s.target=+o.replace(/,/g,'');save();money()}),el('small',s.earned.toLocaleString()+' EGP earned'))};
+render();
+})();
+</script>
+<style>
+.game{border:3px solid #ff6fb5;border-radius:30px 14px;padding:10px 14px;margin:10px 0;background:var(--panel);text-align:center}
+.game:nth-child(4n+2){border-color:#2ec4b6}.game:nth-child(4n+3){border-color:#ffb627}.game:nth-child(4n){border-color:#9b72ef}
+.game.won{background:linear-gradient(120deg,var(--soft),var(--lav),var(--mint));animation:wiggle .5s}
+.game b{font-family:Chewy,cursive;font-size:18px;font-weight:400;display:block}
+.game .bits button{border:0;background:none;font-size:30px;padding:3px;min-width:42px}
+.game input[type=range]{height:44px;accent-color:#ff6fb5}
+.walker{font-size:34px;display:block;position:relative;width:calc(100% - 40px);text-align:left;height:48px}.walker span{position:absolute;transition:left .1s}
+@keyframes wiggle{25%{transform:rotate(-3deg) scale(1.04)}75%{transform:rotate(3deg)}}
+</style>
+<script>
+(()=>{
+// [waiting, filled, how many, cheer] ; 'slide' games use [traveller, goal, 'slide', cheer]
+const G=[['🏮','🌅',1,'Fajr glow!'],['🏮','☀️',1,'Shining!'],['🏮','🌤️',1,'Lovely!'],['🏮','🌇',1,'Beautiful!'],['🏮','🌙',1,'Sweet night!'],
+['📕','📖',1,'Page turned!'],['🔒','💎',3,'Three gems!'],['🥛','💧',8,'Splash!'],['🍽️','🍓',3,'Yummy!'],['🐢','🏁','slide','Zoom!'],['⭐','🌟',7,'Sweet dreams!'],
+['🫧','✨',5,'Squeaky clean!'],['🌱','🌸',3,'In bloom!'],['🧹','🏰','slide','Sparkling!'],['💬','🦜',3,'Well said!'],['🥚','🐣',4,'You hatched it!'],['🐷','🪙',3,'Cha-ching!'],['☁️','🌈',3,'All planned!']];
+const prev=renderTasks;
+function finish(v,t,done,el_){const was=!!v.checks[t.id];v.checks[t.id]=done;save();stats();renderCal();
+ if(done&&!was&&list(date()).every(x=>v.checks[x.id]))burst()}
+function cards(){const v=daydata(date());v.part??={};
+ $('tasks').replaceChildren(...list(date()).map(t=>{
+  const [a,z,n,cheer]=t.id[0]==='r'?G[+t.id.slice(1)]:['🎈','🎉',3,'Pop pop hooray!'];
+  const card=el('div'),note=el('small');
+  const paint=()=>{card.className='game'+(v.checks[t.id]?' won':'')};
+  card.append(el('b',t.name));
+  if(n==='slide'){
+   const track=el('div',undefined,'walker'),who=el('span'),r=el('input');r.type='range';r.min=0;r.max=100;r.value=v.checks[t.id]?100:v.part[t.id]||0;r.setAttribute('aria-label',t.name);
+   const move=()=>{who.textContent=+r.value===100?z:a;who.style.left=r.value+'%';note.textContent=+r.value===100?cheer:'Slide me to the end '+z};
+   r.oninput=move;r.onchange=()=>{v.part[t.id]=+r.value;finish(v,t,+r.value===100);paint()};track.append(who);card.append(track,r);move();
+  }else{
+   const bits=el('div',undefined,'bits');
+   const draw=()=>{const got=v.checks[t.id]?n:v.part[t.id]||0;note.textContent=got===n?cheer:got+' of '+n+' · tap!';
+    bits.replaceChildren(...Array.from({length:n},(_,i)=>{const b=btn(i<got?z:a,()=>{const c=i+1===got?i:i+1;v.part[t.id]=c;finish(v,t,c===n);draw();paint()});b.setAttribute('aria-label',t.name+' '+(i+1)+' of '+n);b.setAttribute('aria-pressed',i<got);return b}))};
+   draw();card.append(bits);
+  }
+  card.append(note);
+  if(t.id[0]==='e')card.append(btn('× Remove',()=>{v.extra=v.extra.filter(x=>x.id!==t.id);delete v.checks[t.id];delete v.part[t.id];save();renderTasks();stats();renderCal()}));
+  paint();return card}));
+}
+renderTasks=()=>{prev();cards()};
+render();
+})();
+</script>
+<style>
+.glass{position:relative;width:110px;height:160px;margin:8px auto;border:5px solid #2f80ed;border-top-width:2px;border-radius:8px 8px 36px 36px;overflow:hidden;touch-action:none;cursor:ns-resize;background:#ffffff55}
+.glass i{position:absolute;bottom:0;left:0;width:100%;background:linear-gradient(#8fe3ff,#3aa0ff);transition:height .2s}
+.jar{touch-action:none;cursor:ns-resize;height:160px}
+.glass i::before,.jar i::before{content:'';position:absolute;left:0;right:0;top:-12px;height:13px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2740%27%20height%3D%2714%27%3E%3Cpath%20d%3D%27M0%207Q10%200%2020%207T40%207V14H0Z%27%20fill%3D%27%238fe3ff%27/%3E%3C/svg%3E") repeat-x;animation:wave 1.2s linear infinite}
+.jar i{position:relative}.jar i::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2740%27%20height%3D%2714%27%3E%3Cpath%20d%3D%27M0%207Q10%200%2020%207T40%207V14H0Z%27%20fill%3D%27%23ffcf4d%27/%3E%3C/svg%3E");animation-duration:2s}
+.glass i[style*="height: 0%"]::before,.jar i[style*="height: 0%"]::before{display:none}
+@keyframes wave{to{background-position:40px 0}}
+.reset{display:block;margin:12px auto 0;font-size:14px}
+.picks button.on{outline:3px solid var(--accent)}
+</style>
+<script>
+(()=>{
+const swipe=(box,set,end)=>{const at=e=>{const q=box.getBoundingClientRect();set(Math.max(0,Math.min(1,(q.bottom-e.clientY)/q.height)))};
+ let on=false;box.onpointerdown=e=>{on=true;box.setPointerCapture(e.pointerId);at(e)};box.onpointermove=e=>{if(on)at(e)};box.onpointerup=box.onpointercancel=()=>{if(on){on=false;end()}}};
+// water glass
+const prev=renderTasks;
+renderTasks=()=>{prev();const card=$('tasks').children[7],v=daydata(date());v.part??={};
+ let n=v.checks.r7?8:v.part.r7||0;
+ const glass=el('div',undefined,'glass'),water=el('i'),note=el('small');glass.append(water);glass.setAttribute('aria-label','Water glass, swipe up to fill');
+ const paint=()=>{water.style.height=n*12.5+'%';note.textContent=n===8?'Splash! All 8 glasses 🎉':n+' of 8 glasses · swipe up to fill';card.classList.toggle('won',n===8)};
+ const keep=()=>{const was=v.checks.r7;v.part.r7=n;v.checks.r7=n===8;save();stats();renderCal();if(n===8&&!was&&list(date()).every(x=>v.checks[x.id]))burst()};
+ swipe(glass,f=>{n=Math.round(f*8);paint()},keep);
+ const step=d=>()=>{n=Math.max(0,Math.min(8,n+d));paint();keep()};
+ card.replaceChildren(el('b','💧 Drink water'),glass,note,el('br'),btn('🥛 Add a glass',step(1)),btn('➖',step(-1)));paint()};
+// money jar: swipe or add a jar of coins
+const jar=document.querySelector('.jar');jar.setAttribute('aria-label','Money jar, swipe up to fill');
+swipe(jar,f=>{s.earned=Math.round(f*s.target/500)*500;money()},()=>save());
+jar.after(el('small','Swipe up inside the jar to fill it'),btn('🫙 Add 1,000 EGP',()=>{s.earned+=1000;save();money();burst()}));
+// real eraser
+const pad=document.querySelector('canvas'),ctx=pad.getContext('2d'),tools=[...pad.nextElementSibling.children];let erasing=false;
+tools.slice(0,7).forEach((b,i)=>b.addEventListener('click',()=>{erasing=i===6;tools.forEach(x=>x.classList.toggle('on',x===b))}));
+pad.addEventListener('pointerdown',()=>{ctx.globalCompositeOperation=erasing?'destination-out':'source-over'},true);
+['pointerup','pointercancel'].forEach(t=>pad.addEventListener(t,()=>{ctx.globalCompositeOperation='source-over'}));
+// reset buttons
+const monthDays=()=>Object.keys(s.days).filter(k=>k.startsWith(key(m,1).slice(0,8)));
+const resets=[
+ ['this month’s days',()=>monthDays().forEach(k=>delete s.days[k])],
+ ['today’s tasks',()=>Object.assign(daydata(date()),{checks:{},part:{},hit:{},extra:[]})],
+ ['this day’s journal and drawing',()=>{const v=daydata(date());v.journal='';delete v.mood;delete v.thanks;delete v.draw}],
+ ['this month’s reflection',()=>{delete s.stars[m];delete s.mpicks[m];delete s.months[m]}],
+ ['all dream hearts to empty',()=>s.goals.forEach(g=>g[1]=0)],
+ ['the money jar',()=>{s.earned=0;s.target=240000}],
+ ['this week’s focus',()=>{delete s.picks[weekkey()];delete s.weeks[weekkey()]}]];
+document.querySelectorAll('.panel').forEach((p,i)=>{if(!resets[i])return;const [what,run]=resets[i],b=btn('🔄 Reset',()=>{if(sure(event)){run();save();render()}});b.className='reset';p.append(b)});
+render();
+})();
+</script>
+<style>
+.group{border:4px dotted #9b72ef;border-radius:36px;padding:12px;margin:18px 0;background:var(--lav)}
+.group:nth-child(3n+1){background:var(--soft);border-color:#ff6fb5}.group:nth-child(3n+2){background:var(--mint);border-color:#2ec4b6}
+.group h3{font-family:Chewy,cursive;font-size:22px;text-align:center;margin:0}
+.mascot{font-size:46px;text-align:center;animation:float 2s ease-in-out infinite}
+.sky{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}.sky .game{margin:0;border-radius:60px 60px 18px 18px}
+.toy{border:0!important;background:none!important;font-size:36px;padding:4px;animation:float 1.6s ease-in-out infinite}.toy:nth-child(even){animation-delay:.5s}
+.bubble{border-radius:50%!important;width:54px;height:54px;border:3px solid #7fd6ff!important;background:radial-gradient(circle at 30% 30%,#fff,#bdeeff)!important}
+.monster{font-size:64px}
+</style>
+<script>
+(()=>{
+const prev=renderTasks;
+// funny toys: feed the monster, pop bubbles, chase dust bunnies
+const toy=(card,i,name,items,cls,faces)=>{if(!card)return;const v=daydata(date()),id='r'+i,n=items.length;
+ const draw=()=>{const got=v.checks[id]?items.map((_,k)=>k):v.hit?.[id]||[];const done=got.length===n;
+  const set=list_=>{const was=v.checks[id];v.hit??={};v.hit[id]=list_;v.part??={};v.part[id]=list_.length;v.checks[id]=list_.length===n;save();stats();renderCal();if(v.checks[id]&&!was&&list(date()).every(x=>v.checks[x.id]))burst();draw()};
+  const row=el('div');items.forEach((x,k)=>{if(got.includes(k))return;const b=btn(x,()=>set([...got,k]));b.className='toy '+cls;b.setAttribute('aria-label',name+' '+(k+1));row.append(b)});
+  card.className='game'+(done?' won':'');
+  card.replaceChildren(el('b',name),el('div',faces[done?2:got.length?1:0],'monster'),row,el('small',done?'Yay! All done 🎉':got.length+' of '+n+' · tap them all!'));
+  if(got.length)card.append(el('br'),btn('↺ Again',()=>set([])))};
+ draw()};
+const groups=[['🕌 Prayer lanterns',[0,1,2,3,4],['🌑','🌙','🌟'],'sky'],['📖 Quran treasure',[5,6],['🧐','😊','🤩']],['💪 Strong body',[7,8,9,10],['🐣','🐥','🦸‍♀️']],['🛁 Me time',[11,12],['🙈','😌','👸']],['🚀 Brain and money',[14,15,16],['🐵','🦊','🦄']],['🏡 Home and tomorrow',[13,17],['🐌','🐰','🏰']]];
+renderTasks=()=>{prev();const cards=[...$('tasks').children];
+ toy(cards[8],8,'🥗 Feed the hungry monster',['🍎','🥕','🥦'],'',['👾','😋','🥳']);
+ toy(cards[11],11,'🧼 Pop the soap bubbles',['','','','',''],'bubble',['🛁','🫧','✨']);
+ toy(cards[13],13,'🧹 Chase the dust bunnies',['🐇','🐇','🐇','🐇'],'',['🙀','🧹','🏰']);
+ const all=groups.map(g=>[...g]);if(cards.length>18)all.push(['🎈 My stickers',cards.slice(18).map((_,i)=>18+i),['🎁','🎊','🥳']]);
+ $('tasks').replaceChildren(...all.map(([title,ids,faces,layout])=>{const g=el('div',undefined,'group'),face=el('div',undefined,'mascot'),note=el('h3'),inside=el('div',undefined,layout||'');
+  inside.append(...ids.map(i=>cards[i]));
+  const cheer=()=>{const v=daydata(date()),ls=list(date()),n=ids.filter(i=>v.checks[ls[i]?.id]).length;face.textContent=faces[n===ids.length?2:n?1:0];note.textContent=title+' · '+n+'/'+ids.length};
+  ['click','change','pointerup'].forEach(e=>g.addEventListener(e,()=>setTimeout(cheer)));
+  g.append(face,note,inside);cheer();return g}))};
+render();
+})();
+</script>
+<script>
+(()=>{
+const panel=(where,title)=>{const p=el('section',undefined,'panel'),body=el('div');p.append(el('h2',title),body);document.querySelector(where).append(p);return[p,body]};
+const [pp,skills]=panel('main','🎓 Skills and courses'),[lp,langs]=panel('main','🌍 Languages'),[cp,cash]=panel('aside','💸 Money goals');
+const pick=(title,opts,add)=>{const d=el('details'),w=el('div',undefined,'picks');d.append(el('summary',title),w);opts.forEach(o=>w.append(btn(o,()=>add(o))));return d};
+const done=()=>{save();draw()};
+const remove=(a,i)=>btn('Remove',()=>{if(sure(event)){a.splice(i,1);done()}});
+const addTo=(k,n,more)=>{if(!s[k].some(x=>x.n===n))s[k].push({n,...more});done()};
+const IDEAS={
+"Tech":["Web development (freeCodeCamp)","Python programming (CS50)","Data analysis (Google certificate)","IT support (Google certificate)","Cybersecurity (Google certificate)","Cloud computing (AWS Skill Builder)","AI tools and automation","App development"],
+"Creative":["Graphic design (Canva Design School)","Video editing","UX design (Google certificate)","Photography","Copywriting","Animation","Voice-over work"],
+"Business and online":["Digital marketing (HubSpot Academy)","Social media management (Meta Blueprint)","SEO (Semrush Academy)","Sales","Bookkeeping","Project management (Google certificate)","Virtual assistant work","E-commerce store","Translation","Online tutoring"],
+"Hands-on and local":["Electrician training","Plumbing training","Welding","Barbering or hairdressing","Nail or makeup artistry","Baking and catering","Sewing and alterations","Personal training certificate","Cleaning service","Pet sitting and dog walking","Driving or delivery work"],
+"More tech":["Game development","WordPress websites","Database and SQL","Software testing","Computer and phone repair","Networking (Cisco)","3D modelling and printing","Drone piloting licence"],
+"More creative":["Illustration","Music production","Podcast editing","Interior design","Fashion design","Jewellery making","Candle and soap making","Content creation"],
+"Money and office":["Accounting","Payroll","Tax preparation","Human resources","Data entry","Transcription","Proofreading","Real estate licence","Insurance agent licence","Event planning"],
+"Health and care":["First aid and CPR","Childcare","Elder care","Nursing assistant","Phlebotomy","Pharmacy technician","Medical coding","Dental assistant","Massage therapy","Fitness or yoga instructor"],
+"Trades and services":["Carpentry","Solar panel installation","Air conditioning and refrigeration","Car mechanics","Painting and decorating","Tiling","Gardening and landscaping","Security guard training","Commercial driving licence","Dog grooming","Cake decorating","Barista training"]};
+const pickers=[[skills,Object.entries(IDEAS).map(([g,l])=>pick('🌸 '+g,l,n=>addTo('skills',n,{p:0})))],
+ [langs,[pick('➕ Add a language',['English','Arabic','French','German','Spanish','Italian','Turkish','Korean','Japanese','Chinese','Russian','Sign language'],n=>addTo('langs',n,{done:[]}))]],
+ [cash,[pick('➕ Add a money goal',['🎨 Freelance design','🧁 Baking orders','📚 Tutoring','🛒 Online shop','📸 Photography','📱 Social media','🌐 Translation','🧵 Handmade crafts'],n=>addTo('cash',n,{t:5000,h:0}))]]];
+const lists=pickers.map(([box,add])=>{const l=el('div');box.append(...add,l);return l});
+function draw(){s.skills??=[];s.langs??=[];s.cash??=[];
+ lists[0].replaceChildren(...s.skills.map((x,i)=>{const g=el('div',undefined,'goal'),w=el('div',undefined,'hearts');for(let k=1;k<=10;k++){const b=btn(k*10<=x.p?'⭐':'☆',()=>{x.p=x.p===k*10?(k-1)*10:k*10;done();if(x.p===100)burst()});b.setAttribute('aria-label',x.n+' '+k*10+'%');w.append(b)}g.append(el('b',x.n),w,el('small',x.p+'% '),remove(s.skills,i));return g}));
+ lists[1].replaceChildren(...s.langs.map((x,i)=>{const g=el('div',undefined,'goal'),w=el('div',undefined,'picks');['A1','A2','B1','B2','C1','C2'].forEach(v=>{const has=x.done.includes(v),b=btn((has?'🏅 ':'🔒 ')+v,()=>{x.done=has?x.done.filter(y=>y!==v):[...x.done,v];done();if(!has)burst()});b.setAttribute('aria-pressed',has);if(has)b.className='on';w.append(b)});g.append(el('b',x.n),w,el('small',x.done.length+' of 6 levels '),remove(s.langs,i));return g}));
+ lists[2].replaceChildren(...s.cash.map((x,i)=>{const g=el('div',undefined,'goal'),w=el('div',undefined,'picks'),bar=el('div',undefined,'bar'),f=el('i');f.style.width=Math.min(100,100*x.h/x.t)+'%';bar.append(f);
+  [100,500,-100].forEach(n=>w.append(btn((n>0?'🪙 +':'↩ ')+n,()=>{x.h=Math.max(0,x.h+n);done()})));
+  [1000,5000,20000].forEach(n=>{const b=btn('🎯 '+n,()=>{x.t=n;done()});if(x.t===n)b.className='on';w.append(b)});
+  g.append(el('b',x.n),bar,el('small',x.h+' of '+x.t+' EGP'),w,remove(s.cash,i));return g}))}
+[[pp,'skills'],[lp,'langs'],[cp,'cash']].forEach(([p,k])=>{const b=btn('🔄 Reset',()=>{if(sure(event)){s[k]=[];done()}});b.className='reset';p.append(b)});
+// Yara, Mayar and Ayah
+const who=el('div',undefined,'picks');who.style.justifyContent='center';document.querySelector('.hero').before(who);
+const names=['Yara','Mayar','Ayah'];
+function choose(i){dreamKey=i?'dream2027-'+names[i]:'dream2027';let v;try{v=JSON.parse(localStorage.getItem(dreamKey))}catch(e){}s=v||fresh();try{localStorage.setItem('dream-who',i)}catch(e){}
+ who.replaceChildren(...names.map((n,k)=>{const b=btn('👧 '+n,()=>choose(k));if(k===i)b.className='on';b.setAttribute('aria-pressed',k===i);return b}));render()}
+const old=render;render=()=>{old();draw()};
+let start=0;try{start=+localStorage.getItem('dream-who')||0}catch(e){}
+choose(start);
+})();
+</script>
+</body></html>
