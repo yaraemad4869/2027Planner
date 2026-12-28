@@ -464,6 +464,8 @@ function read(jump){if(!view||!Q){reader.replaceChildren();return}const v=q(),bo
  Q.forEach(su=>{const list_=su.ayahs.filter(a=>view.p?a.page===view.p:view.j?a.juz===view.j:su.number===view.s);if(!list_.length)return;box.append(el('h3',su.name));list_.forEach(a=>add(su,a))});
  const tools=el('div',undefined,'picks');
  if(view.s){[[1,'✅ I read it'],[2,'🏅 I memorised it']].forEach(([n,t])=>{const b=btn(t,()=>{v.surah[view.s]=v.surah[view.s]===n?0:n;save();draw();read()});if(v.surah[view.s]===n)b.className='on';tools.append(b)})}
+ const shown=Q.filter(su=>su.ayahs.some(x=>view.p?x.page===view.p:view.j?x.juz===view.j:su.number===view.s)),last=shown.at(-1)?.number;
+ if(last<114)tools.append(btn('Next surah: '+Q[last].name+' ⬅',()=>{view={s:last+1};const sel=p.querySelector('select[aria-label="Choose a surah"]');if(sel)sel.value=last+1;read();reader.scrollIntoView()}));
  tools.append(btn('Close',()=>{view=null;read()}));
  if(view.p){[['➡ Previous page',-1],['Next page ⬅',1]].forEach(([t,n])=>{const to=view.p+n;if(to>=1&&to<=604)tools.prepend(btn(t,()=>{view={p:to};read()}))})}
  dress(box);reader.replaceChildren(el('small',(view.p?'Page '+view.p+' · ':'')+'Tap an ayah to bookmark it.'),styles(),box,tools);if(jump&&target)box.scrollTop=target.offsetTop-box.offsetTop-20}
