@@ -322,7 +322,7 @@ const go=t=>{const x=new Date(Math.max(+new Date(2026,0,1),Math.min(+new Date(TY
 const month=n=>go(new Date(Y,m+n,Math.min(d,new Date(Y,m+n+1,0).getDate())));
 $('prev').onclick=()=>month(-1);$('next').onclick=()=>month(1);$('today').onclick=()=>go(new Date());$('today').textContent='📅 Today';
 const bar=el('div',undefined,'picks');bar.append(btn('⬅ Past day',()=>go(new Date(Y,m,d-1))),btn('Next day ➡',()=>go(new Date(Y,m,d+1))));$('daytitle').parentNode.after(bar);
-const years=el('div',undefined,'picks');[TY-1,TY,TY+1].filter(y=>y>=2026).forEach(y=>years.append(btn('🗓 '+y,()=>go(new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate()))))));$('months').before(years);
+const years=el('div',undefined,'picks');[TY-1,TY,TY+1].filter(y=>y>=2026).forEach(y=>years.append(btn(String(y),()=>go(new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate()))))));$('months').before(years);
 render();
 })();
 </script>
@@ -751,6 +751,8 @@ function draw(){const sel=new Date(Y,m,d),today=new Date(),h=hijri(sel),i=info(h
  let first=0;while(first>-31&&hijri(at(first-1)).month===h.month)first--;
  let end=0;while(end<31&&hijri(at(end+1)).month===h.month)end++;
  const nav=el('div',undefined,'picks');nav.append(btn('‹ Past month',()=>go(at(first-1))),btn('Next month ›',()=>go(at(end+1))));
+ const th=hijri(today),now_=btn('Today · '+th.day+' '+names[th.month-1]+' '+th.year,()=>go(new Date()));now_.className='add';
+ const row=el('div',undefined,'picks');row.append(now_);nav.append(row);
  const grid=el('div',undefined,'calendar');['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(n=>grid.append(el('div',n,n==='Mon'||n==='Thu'?'weekday sunnah':'weekday')));
  for(let k=(at(first).getDay()+6)%7;k>0;k--)grid.append(el('div'));
  for(let n=first;n<=end;n++){const x=at(n),hd=hijri(x),t=info(hd),fasted=s.days[key2(x)]?.fast,per=s.days[key2(x)]?.period;
@@ -769,7 +771,7 @@ function draw(){const sel=new Date(Y,m,d),today=new Date(),h=hijri(sel),i=info(h
  const next=el('div',undefined,'picks');let found=0,last='';for(let n=1;n<=400&&found<4;n++){const x=at(n);if(!inRange(x))break;const t=info(hijri(x));if(t&&t.text!==last&&t.text!=='Ramadan'){next.append(btn(t.icon+' '+t.text+' · '+short(x),()=>go(x)));found++}last=t?.text||''}
  const adj=el('div',undefined,'picks'),shift=n=>{s.hijriAdj=Math.max(-2,Math.min(2,(s.hijriAdj||0)+n));save();render()};
  adj.append(btn('− 1 day',()=>shift(-1)),el('small','Moon sighting: '+((s.hijriAdj||0)>0?'+':'')+(s.hijriAdj||0)),btn('+ 1 day',()=>shift(1)));
- p.replaceChildren(el('h2','🗓 Islamic calendar'),el('h3',h.day+' '+names[h.month-1]+' '+h.year+' · '+arabic[h.month-1]),el('p',short(sel)+(i?' · '+i.icon+' '+i.text:''),'center'),nav,grid,legend,center,el('h3','Coming next'),next,adj,el('small','Dates follow the Umm al-Qura calendar. If Egypt’s announced date differs, adjust it here.'))}
+ p.replaceChildren(el('h2','Islamic calendar'),el('h3',h.day+' '+names[h.month-1]+' '+h.year+' · '+arabic[h.month-1]),el('p',short(sel)+(i?' · '+i.icon+' '+i.text:''),'center'),nav,grid,legend,center,el('h3','Coming next'),next,adj,el('small','Dates follow the Umm al-Qura calendar. If Egypt’s announced date differs, adjust it here.'))}
 const key2=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 $('worship').firstElementChild.after(p);
 const old=render;render=()=>{old();draw()};draw();
@@ -855,4 +857,7 @@ const old=render;render=()=>{sync();old();draw()};render();
 #period .history span{border:3px solid #ffb627;border-radius:99px;padding:4px 14px}
 #period .picks[hidden]{display:none}
 </style>
+<script>
+$('focus').closest('.panel').after($('reflection').closest('.panel'));
+</script>
 </body></html>
