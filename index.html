@@ -346,7 +346,7 @@ document.querySelectorAll('button').forEach(b=>{if(/^(➕|🥛 Add|🫙 Add)/.te
 </style>
 <script>
 (()=>{
-const score=(v,k)=>['target','t','theme','id','cat','hijriAdj','period','periods','periodLen'].includes(k)?0:typeof v==='number'?v:Array.isArray(v)?v.reduce((a,x)=>a+score(x),0):v&&typeof v==='object'?Object.entries(v).reduce((a,[k,x])=>a+score(x,k),0):v?1:0;
+const score=(v,k)=>['target','t','theme','id','cat','hijriAdj','period','periods','periodLen','at','plan'].includes(k)?0:typeof v==='number'?v:Array.isArray(v)?v.reduce((a,x)=>a+score(x),0):v&&typeof v==='object'?Object.entries(v).reduce((a,[k,x])=>a+score(x,k),0):v?1:0;
 let at={x:innerWidth/2,y:innerHeight/2},before=score(s),who=dreamKey,year=Y,wait=false;
 const sparkle=(x,y,n)=>{for(let i=0;i<n;i++){const e=el('span',['💖','✨','⭐','🌸','🍭','🦄'][i%6]);e.style.cssText=`position:fixed;left:${x}px;top:${y}px;z-index:130;pointer-events:none;font-size:24px`;document.body.append(e);e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.random()*220-110}px,${Math.random()*220-150}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:900}).onfinish=()=>e.remove()}};
 function party(){
@@ -534,17 +534,18 @@ function draw(){const v=q(),left=30-v.juz.length,grid=el('div',undefined,'juz'),
  plan.replaceChildren(tracker(v),el('h3','🌙 My khatma: '+v.juz.length+' of 30 juz'),el('small','Tap a number when you finish that juz'),grid,el('p','Finish in:'),days,el('p',left?Math.ceil(604*left/30/v.days)+' pages daily':'🎉 Khatma complete!','daily'),el('p','✅ Read: '+states.filter(x=>x===1).length+' surahs · 🏅 Memorised: '+states.filter(x=>x===2).length),jr,btn('🪄 Reset',()=>{if(sure(event)){s.quran={};save();draw();read()}}));treasure()}
 const box=el('section',undefined,'panel');box.id='treasure';p.after(box);
 function treasure(){const v=q(),day=daydata(date()),left=30-v.juz.length,need=left?Math.ceil(604*left/30/v.days):1;day.part??={};
- const got=day.checks.r5?need:Math.min(day.part.r5||0,need-1),had=day.checks.r6?3:Math.min(day.part.r6||0,2),n=(got===need)+(had===3),k=v.mark;
+ const got=day.checks.r5?need:Math.min(day.part.r5||0,need-1),extra=window.adhkarPart?.(),total=extra?2:1,n=(got===need)+(extra?.done?1:0),k=v.mark;
  const press=(id,count,max,up)=>{const was=day.checks[id];day.part[id]=count;day.checks[id]=count===max;save();stats();renderCal();if(up){burst();if(day.checks[id]&&!was)setTimeout(burst,500)}draw()};
- const set=(id,have,max,icon,label)=>{const row=el('div',undefined,'picks');for(let i=0;i<max;i++){const on=i<have,b=btn(on?'⭐':icon+' '+(i+1),()=>press(id,on?have-1:have+1,max,!on));if(on)b.className='on';b.setAttribute('aria-label',label+' '+(i+1));b.setAttribute('aria-pressed',on);row.append(b)}return row};
- const parts=[el('div',(n===2?'👑':'💎'),'mascot'),el('h2','Quran treasure · '+n+'/2'),
+ const set=(id,have,max,label)=>{const row=el('div',undefined,'picks');for(let i=0;i<max;i++){const on=i<have,b=btn(String(i+1),()=>press(id,on?have-1:have+1,max,!on));if(on)b.className='on';b.setAttribute('aria-label',label+' '+(i+1));b.setAttribute('aria-pressed',on);row.append(b)}return row};
+ const parts=[el('div',(n===total?'👑':'💎'),'mascot'),el('h2','Quran treasure · '+n+'/'+total),
   el('p',(left?'Your '+v.days+'-day plan: '+need+' pages a day':'Khatma complete 🎉 Keep reading 1 page a day')+(k?.p?' · you’re on page '+k.p:'')),
-  el('small','Press once for each page · '+got+' of '+need+' for '+date()),set('r5',got,need,'📖','Page'),
-  el('small','Memorize/review 3 hadiths · '+had+' of 3'),set('r6',had,3,'🤲','Hadith')];
+  el('small','Press once for each page · '+got+' of '+need+' for '+date()),set('r5',got,need,'Page')];
+ if(extra)parts.push(...extra.nodes);
  if(k&&Q)parts.push(btn('🔖 Continue reading',()=>{burst();view={p:k.p||Q[k.s-1].ayahs[k.a-1].page};read(true);reader.scrollIntoView()}));
- const reset=btn('🪄 Reset',()=>{if(sure(event)){delete day.part.r5;delete day.part.r6;delete day.checks.r5;delete day.checks.r6;save();stats();renderCal();draw()}});reset.className='reset';
+ const reset=btn('🪄 Reset',()=>{if(sure(event)){delete day.part.r5;delete day.adhkarPages;delete day.checks.r5;save();stats();renderCal();draw()}});reset.className='reset';
  box.replaceChildren(...parts,reset)}
 const old=render;let owner=s;render=()=>{old();if(owner!==s){owner=s;loadLook();view=null;read()}draw()};
+window.drawTreasure=treasure;
 draw();open();
 })();
 </script>
@@ -565,7 +566,7 @@ const old=$('badges').closest('.panel');old.id='milestones';document.querySelect
 const grid=el('div',undefined,'miles');old.replaceChildren(el('h2','🏆 My milestones'),grid);
 const hold=el('div');hold.id='badges';hold.hidden=true;old.append(hold);
 function miles(){const days=Object.values(s.days||{}),ticks=f=>days.reduce((a,v)=>a+Object.entries(v.checks||{}).filter(([k,x])=>x&&f(k)).length,0),q=s.quran||{},states=Object.values(q.surah||{});
- const list_=[['🌱','First steps',ticks(()=>true),1],['⭐','Task star',ticks(()=>true),100],['🕌','Prayer lanterns',ticks(k=>/^r[0-4]$/.test(k)),50],['💧','Water days',ticks(k=>k==='r7'),30],['🎨','Drawings',days.filter(v=>v.draw).length,10],['💖','Dreams reached',Object.values(s.years||{}).flatMap(y=>y.goals).filter(g=>g[1]===100).length,3],['🎓','Skills finished',(s.skills||[]).filter(x=>x.p===100).length,5],['🌍','Language levels',(s.langs||[]).reduce((a,x)=>a+x.done.length,0),6],['💰','Money jar '+cur,s.earned||0,s.target||1],['📖','Surahs read',states.filter(x=>x===1||x===2).length,114],['🏅','Surahs memorised',states.filter(x=>x===2).length,114],['🌙','Khatma juz',(q.juz||[]).length,30],['📗','Quran pages',days.reduce((a,v)=>a+(v.part?.r5||0),0),604],['📚','Books finished',(s.books||[]).filter(x=>x.st===2).length,12],['🥣','Fasting days',Object.entries(s.days||{}).filter(([k,v])=>v.fast&&new Date(k+'T00:00')<=new Date()).length,30],['🏋️','Workouts done',days.reduce((a,v)=>a+(v.workouts||[]).length,0),50]];
+ const list_=[['🌱','First steps',ticks(()=>true),1],['⭐','Task star',ticks(()=>true),100],['🕌','Prayer lanterns',ticks(k=>/^r[0-4]$/.test(k)),50],['💧','Water days',ticks(k=>k==='r7'),30],['🎨','Drawings',days.filter(v=>v.draw).length,10],['💖','Dreams reached',Object.values(s.years||{}).flatMap(y=>y.goals).filter(g=>g[1]===100).length,3],['🎓','Skills finished',(s.skills||[]).filter(x=>x.p===100).length,5],['🌍','Language levels',(s.langs||[]).reduce((a,x)=>a+x.done.length,0),6],['💰','Money jar '+cur,s.earned||0,s.target||1],['📖','Surahs read',states.filter(x=>x===1||x===2).length,114],['🏅','Surahs memorised',states.filter(x=>x===2).length,114],['🌙','Khatma juz',(q.juz||[]).length,30],['🤲','Adhkar memorised',Object.values(s.adhkar?.st||{}).filter(x=>x===2).length,84],['📗','Quran pages',days.reduce((a,v)=>a+(v.part?.r5||0),0),604],['📚','Books finished',(s.books||[]).filter(x=>x.st===2).length,12],['🥣','Fasting days',Object.entries(s.days||{}).filter(([k,v])=>v.fast&&new Date(k+'T00:00')<=new Date()).length,30],['🏋️','Workouts done',days.reduce((a,v)=>a+(v.workouts||[]).length,0),50]];
  grid.replaceChildren(...list_.map(([icon,name,n,goal])=>{const got=n>=goal,c=el('div',undefined,'mile'+(got?' got':'')),bar=el('div',undefined,'bar'),f=el('i');f.style.width=Math.min(100,100*n/goal)+'%';bar.append(f);c.append(el('b',got?icon:'🔒'),el('span',name),bar,el('small',Math.min(n,goal).toLocaleString()+' of '+goal.toLocaleString()+(got?' 🎉':'')));return c}))}
 const r=render,sv=save;render=()=>{r();miles()};save=(...a)=>{const out=sv(...a);miles();return out};
 miles();
@@ -662,8 +663,8 @@ body{animation:dots 14s linear infinite}
 <script>
 (()=>{ // skin care routine for the selected day
 const p=el('section',undefined,'panel');p.id='skin';
-const steps=[['☀️ Morning',['🫧 Cleanser','💦 Toner','✨ Serum','🧴 Moisturizer','🌞 Sunscreen']],['🌙 Night',['🧼 Remove makeup','🫧 Cleanser','✨ Serum','🧴 Moisturizer','💋 Lip balm']]];
-function draw(){const v=daydata(date()),got=v.skin||[];const parts=[el('h2','🌺 Skin care routine'),el('small',got.length+' of 10 steps for '+date())];
+const steps=[['☀️ Morning',['🫧 Cleanser','💦 Toner','✨ Serum','🧴 Moisturizer','🌞 Sunscreen','🪥 Brush teeth','💇‍♀️ Brush hair']],['🌙 Night',['🧼 Remove makeup','🫧 Cleanser','✨ Serum','🧴 Moisturizer','💋 Lip balm','🪥 Brush teeth','💇‍♀️ Brush hair']]];
+function draw(){const v=daydata(date()),got=v.skin||[];const parts=[el('h2','🌺 Skin care routine'),el('small',got.length+' of '+steps.reduce((a,x)=>a+x[1].length,0)+' steps for '+date())];
  steps.forEach(([name,list_],g)=>{const row=el('div',undefined,'picks');list_.forEach((t,i)=>{const id=g+'-'+i,on=got.includes(id),b=btn(on?'⭐ '+t.slice(t.indexOf(' ')+1):t,()=>{v.skin=on?got.filter(x=>x!==id):[...got,id];save();if(!on)burst();draw()});b.className=on?'add on':'add';b.setAttribute('aria-pressed',on);row.append(b)});parts.push(el('h3',name),row)});
  const reset=btn('🪄 Reset',()=>{if(sure(event)){delete v.skin;save();draw()}});reset.className='reset';p.replaceChildren(...parts,reset)}
 $('tasks').closest('.panel').after(p);
@@ -859,5 +860,70 @@ const old=render;render=()=>{sync();old();draw()};render();
 </style>
 <script>
 $('focus').closest('.panel').after($('reflection').closest('.panel'));
+</script>
+<style>
+#adhkar .rtl{direction:rtl;font-family:'Amiri Quran','Traditional Arabic',serif}
+#adhkar .juz button{font-size:14px;padding:5px 0;min-width:0}
+#adhkar .juz button.read{background:var(--mint);color:var(--ink)}#adhkar .juz button.memo{background:#ffe27a;color:#3b2462}
+#adhkar .juz button.here{outline:3px solid var(--accent)}
+#adhkar .topic{border:4px double #2ec4b6;border-radius:28px;padding:12px;margin:10px 0;text-align:center}
+#adhkar .topic h3{font-size:24px}#adhkar .picks{justify-content:center}
+#adhkar .page canvas{width:100%;height:auto;aspect-ratio:auto;background:#fff;border:0;border-radius:12px;touch-action:auto;cursor:auto}
+</style>
+<script>
+(()=>{ // Mukhtasar al-Adhkar wal-Adab planner. Only topic titles and page numbers are built in; the text is read from the person's own PDF.
+const titles=('فضل طلب العلم|فضل تعلم القرآن|فضل الذكر|فضل مجالس الذكر|دخول الخلاء|الخروج من الخلاء|إذا فرغ من الوضوء|الأذان|دخول المسجد والخروج منه|دعاء الاستفتاح|الركوع|الرفع من الركوع|السجود|التشهد|الدعاء قبل السلام|الأذكار بعد السلام|من أحس بوجع|الدعاء للمريض عند عيادته|إذا أصيب بمصيبة|ما يقال للمسافر عند الوداع|دعاء السفر|دخول البيت|لبس الثوب الجديد|التسمية أول الطعام|الحمد عند الفراغ من الطعام|الدعاء إذا أكل عند أحد|إذا أقبل الليل|أذكار النوم|ما يقول إذا استيقظ|أذكار الصباح والمساء|التسبيح والتحميد|التهليل|الحوقلة|الاستغفار|عند نزول المطر|من نزل منزلا|عند التعجب من شيء|تشميت العاطس|الغضب|الدعاء لمن صنع معروفا|كفارة المجلس|مراقبة الله|الدعاء|التصوير|وجوب صلاة الجماعة|بر الوالدين|صلة الرحم|إكرام الجار|إكرام الضيف|احترام الكبير|آداب قضاء الحاجة|السواك|العطاس|التثاؤب|آداب الانتعال|القزع|التشبه|آداب الأكل|آداب الشرب|الفراغ من الأكل والشرب|السلام|المجلس|تحريم احتقار المسلم|الكلام|الصدق|الكلمة الطيبة|تحريم سب المسلم|الغيبة|النميمة|الكذب لإضحاك الناس|حسن الخلق|البشاشة|التواضع|حب الخير للغير|الدلالة على الخير|الشكر|الحسد|الغش|الحياء|وجوب تغطية الوجه|تحريم الدخول على النساء|تحريم مصافحة النساء غير المحارم|تحريم الخلوة بالمرأة|محبة لقاء الله').split('|');
+const pages=[11,13,15,17,21,22,23,24,25,26,27,28,29,30,32,33,36,37,38,40,41,44,45,47,48,49,50,51,54,55,58,59,61,62,63,64,65,66,67,68,69,73,74,75,76,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117];
+const parts=[['الفضائل · Virtues',1,4],['الأذكار · Adhkar',5,41],['الآداب · Manners',42,84]];
+const lastPage=n=>n===4?18:n===41?70:n===84?117:pages[n]-1;
+const OFFSET=2; // PDF page = printed page + 2
+const p=el('section',undefined,'panel quran');p.id='adhkar';
+const top=el('div'),plan=el('div'),reader=el('div');
+p.append(el('h2','🤲 Adhkar planner · الأذكار والآداب'),el('small','مختصر الأذكار والآداب · د. عبد المحسن القاسم'),top,plan,reader);$('treasure').after(p);p.after($('treasure'));
+const data=()=>{s.adhkar??={};const v=s.adhkar;v.st??={};v.plan??=30;return v};
+let view=null,page=0,doc=null,job=0,has=null; // has: is the book saved on this device (null = still checking)
+const file=async v=>{const d=await new Promise((ok,no)=>{const r=indexedDB.open('dream-adhkar',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>ok(r.result);r.onerror=no});
+ return new Promise((ok,no)=>{const t=d.transaction('t',v?'readwrite':'readonly').objectStore('t'),r=v?t.put(v,'pdf'):t.get('pdf');r.onsuccess=()=>ok(r.result);r.onerror=no})};
+const CDN='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/';
+let pdfjs=null;const lib=async()=>{if(!pdfjs){pdfjs=await import(CDN+'legacy/build/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=CDN+'legacy/build/pdf.worker.min.mjs'}};
+const picker=el('input');picker.type='file';picker.accept='application/pdf';picker.hidden=true;p.append(picker);
+picker.onchange=async()=>{const f=picker.files[0];picker.value='';if(!f)return;try{await file(f)}catch(e){alert('Couldn’t keep the book on this device.');return}doc=null;has=true;draw();show()};
+async function show(){const box=reader.querySelector('.page');if(!box||!view)return;const mine=++job,choose=t=>btn(t,()=>picker.click());
+ try{if(!doc){const f=await file();if(mine!==job)return;if(!f){box.replaceChildren(el('p','To read here, choose your copy of the book (PDF). You only do this once on this device.'),choose('📂 Choose the book PDF'));return}
+   box.replaceChildren(el('small','Opening the book…'));await lib();doc=await pdfjs.getDocument({data:await f.arrayBuffer(),wasmUrl:CDN+'wasm/',standardFontDataUrl:CDN+'standard_fonts/'}).promise}
+  const pg=await doc.getPage(Math.min(doc.numPages,page+OFFSET));if(mine!==job)return;const vp=pg.getViewport({scale:1}),big=pg.getViewport({scale:Math.min(1200,(box.clientWidth||360)*(devicePixelRatio||1))/vp.width}),c=el('canvas');c.width=big.width;c.height=big.height;
+  await pg.render({canvas:c,viewport:big}).promise;if(mine!==job)return;c.setAttribute('role','img');c.setAttribute('aria-label','Book page '+page);
+  const nav=el('div',undefined,'picks'),turn=(t,n)=>{const b=btn(t,()=>{page+=n;read()});b.disabled=page+n<pages[view-1]||page+n>lastPage(view);return b};
+  nav.append(turn('➡ Previous page',-1),turn('Next page ⬅',1));box.replaceChildren(el('small','Book page '+page),c,nav,choose('📂 Change book file'))}
+ catch(e){if(mine===job)box.replaceChildren(el('p','⚠️ Couldn’t open the book. Check the internet, or choose the PDF again.'),btn('Try again',show),choose('📂 Choose the book PDF'))}}
+const open=n=>{view=n;page=pages[n-1];draw();read();reader.scrollIntoView({behavior:'smooth'})};
+function read(){job++;if(!view){reader.replaceChildren();return}const v=data(),card=el('div',undefined,'topic'),tools=el('div',undefined,'picks'),title=el('h3','['+view.toLocaleString('ar-EG')+'] '+titles[view-1],'rtl');
+ [[1,'✅ I read it'],[2,'🏅 I memorised it']].forEach(([n,t])=>{const b=btn(t,()=>{v.st[view]=v.st[view]===n?0:n;save();draw();read()});if(v.st[view]===n)b.className='on';b.setAttribute('aria-pressed',v.st[view]===n);tools.append(b)});
+ const mark=btn(v.at===view?'🔖 Bookmarked':'🔖 Bookmark',()=>{v.at=view;save();draw();read()});if(v.at===view)mark.className='on';tools.append(mark);
+ if(view<84)tools.append(btn('Next topic ⬅',()=>open(view+1)));tools.append(btn('Close',()=>{view=null;read()}));
+ card.append(title,el('div',undefined,'page'),tools);reader.replaceChildren(card);show()}
+const size=n=>lastPage(n)-pages[n-1]+1;
+const pagesLeft=()=>titles.reduce((a,t,i)=>a+(data().st[i+1]?0:size(i+1)),0);
+const daily=()=>Math.ceil(pagesLeft()/data().plan)||1; // 1 page a day once every topic is done
+window.adhkarPart=()=>{if(!has)return null;const day=daydata(date()),need=daily(),got=Math.min(day.adhkarPages||0,need),row=el('div',undefined,'picks');
+ for(let i=0;i<need;i++){const on=i<got,b=btn(String(i+1),()=>{day.adhkarPages=on?got-1:got+1;save();if(!on)burst();window.drawTreasure()});if(on)b.className='on';b.setAttribute('aria-label','Hadith page '+(i+1));b.setAttribute('aria-pressed',on);row.append(b)}
+ return{done:got===need,nodes:[el('small','Hadith pages · '+got+' of '+need+' ('+data().plan+'-day plan)'),row]}};
+function draw(){
+ window.drawTreasure?.();
+ // the planner stays hidden until the book is uploaded
+ if(!has){plan.replaceChildren();if(has===null)top.replaceChildren();else{const up=btn('📂 Upload the Adhkar book (PDF)',()=>picker.click());up.className='add';top.replaceChildren(el('p','Upload your copy of the book to open the planner. You only do this once on this device.'),up)}return}
+ const v=data(),done=Object.values(v.st).filter(Boolean).length,memo=Object.values(v.st).filter(x=>x===2).length,left=84-done;
+ const sel=el('select');sel.setAttribute('aria-label','Choose a topic');const first=el('option','اختر الموضوع · Choose a topic');first.value='';sel.append(first);
+ titles.forEach((t,i)=>{const o=el('option',(i+1)+'. '+t);o.value=i+1;sel.append(o)});if(view)sel.value=view;sel.onchange=()=>{if(sel.value)open(+sel.value)};
+ top.replaceChildren(sel,btn('🔖 Go to my bookmark',()=>{if(v.at)open(v.at)}));
+ const bar=el('div',undefined,'bar'),f=el('i');f.style.width=(done/84*100)+'%';bar.append(f);
+ const kids=[el('h3','📍 Where I am'),el('p',v.at?titles[v.at-1]+' · topic '+v.at+' of 84 · page '+pages[v.at-1]:'Open a topic and bookmark it.'),bar,el('h3','🌙 My adhkar plan: '+done+' of 84 topics'),el('small','Tap a number to open that topic')];
+ parts.forEach(([name,a,b])=>{const g=el('div',undefined,'juz');for(let n=a;n<=b;n++){const st=v.st[n],x=btn(st===2?'🏅':st===1?'⭐':n,()=>open(n));x.className=(st===2?'memo':st===1?'read':'')+(v.at===n?' here':'');x.setAttribute('aria-label',n+' '+titles[n-1]+(st===2?' memorised':st===1?' read':''));g.append(x)}kids.push(el('p',name),g)});
+ const days=el('div',undefined,'picks');[30,60,90,180,365].forEach(n=>{const b=btn(n+' days',()=>{v.plan=n;save();draw()});if(v.plan===n)b.className='on';days.append(b)});
+ const reset=btn('🪄 Reset',()=>{if(sure(event)){s.adhkar={};view=null;save();draw();read()}});reset.className='reset';
+ kids.push(el('p','Finish in:'),days,el('p',left?daily()+(daily()===1?' page daily':' pages daily'):'🎉 All topics done!','daily'),el('p','✅ Read: '+done+' topics · 🏅 Memorised: '+memo),reset);plan.replaceChildren(...kids)}
+let owner=s;const old=render;render=()=>{old();if(owner!==s){owner=s;view=null;read()}draw()};render();
+file().then(f=>!!f,()=>false).then(found=>{has=has||found;draw()});
+})();
 </script>
 </body></html>
