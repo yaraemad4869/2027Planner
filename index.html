@@ -291,7 +291,7 @@ summary:hover,.name+button:hover,button.add:hover{transform:translateY(-2px) rot
 summary:active,.name+button:active,button.add:active{transform:translateY(4px);box-shadow:0 1px 0 #c2187a}
 </style>
 <script>
-new MutationObserver(()=>document.querySelectorAll('button:not(.add)').forEach(b=>{if(/^(➕|🥛 Add|🫙 Add)/.test(b.textContent))b.classList.add('add')})).observe(document.body,{childList:true,subtree:true});
+let queued=0;new MutationObserver(()=>{if(queued)return;queued=setTimeout(()=>{queued=0;document.querySelectorAll('button:not(.add)').forEach(b=>{if(/^(➕|🥛 Add|🫙 Add)/.test(b.textContent))b.classList.add('add')})},300)}).observe(document.body,{childList:true,subtree:true});
 document.querySelectorAll('button').forEach(b=>{if(/^(➕|🥛 Add|🫙 Add)/.test(b.textContent))b.classList.add('add')});
 </script>
 <style>
@@ -324,7 +324,7 @@ const check=e=>{if(e.target.closest?.('.balloon')||wait)return;wait=true;setTime
 .pops{display:flex;gap:8px;justify-content:center;margin:8px 0}.pops button{width:82px;height:82px;border-radius:50%;border:4px solid #fff;color:#3b2462;background:#ffb8dc;box-shadow:0 5px 0 #c2187a;font:30px Chewy,cursive;line-height:1;padding:0}.pops button:nth-child(2){background:#fff2b3;box-shadow:0 5px 0 #f2881d}.pops button:nth-child(3){background:#b8f0e2;box-shadow:0 5px 0 #1fa971}.pops small{display:block;font:12px Quicksand,sans-serif}.pops .beat{animation:beat .4s}@keyframes beat{50%{transform:scale(1.15)}}
 .live .candy{color:#3b2462;background:#d9c4ff;border-color:#fff;margin:4px;box-shadow:0 4px 0 #8b5cf6}.live .candy:nth-of-type(2n){background:#b8f0e2;box-shadow:0 4px 0 #1fa971}.live .candy.on{background:#ffb8dc;box-shadow:0 4px 0 #c2187a}
 .compass .needle{font-size:24px;padding-top:30px}.compass .needle b{font-size:16px;top:4px}.compass.gold{width:min(270px,100%);height:auto;aspect-ratio:1;border:0;background:none;margin:26px auto 10px;border-radius:50%;box-shadow:0 8px 22px #8a5a0066}.compass.gold .needle{padding:0;transition:none}.gold svg{width:100%;height:100%;display:block}.gold .pointer{position:absolute;left:50%;top:-22px;transform:translateX(-50%);color:#c2187a;font-size:24px}
-.compass.gold.hit{animation:glow .9s ease-in-out infinite alternate}.gold.hit .kaaba{animation:hop .5s ease-in-out infinite alternate}.aligned-text{text-align:center;min-height:1.5em}
+.compass.gold.hit{animation:glow .9s ease-in-out infinite alternate}.gold.hit .kaaba{animation:hop .5s ease-in-out infinite alternate}.aligned-text{text-align:center;height:3em;overflow:hidden}html,body{overscroll-behavior-y:contain}
 @keyframes glow{from{box-shadow:0 0 12px 4px #ffd54a}to{box-shadow:0 0 36px 16px #3ddc97}}@keyframes hop{to{transform:translateY(-4px)}}
 .next{background:var(--soft);font-weight:700}
 </style>
@@ -368,8 +368,8 @@ function tick(){if(wall().toDateString()!==day)return loadPray();if(!times)retur
 // qibla
 const rad=x=>x*Math.PI/180,face=el('div',undefined,'compass'),dial=el('div',undefined,'needle'),arrow=el('div','🕋','needle'),info=el('p'),status=el('small');dial.style.paddingTop=0;dial.append(el('b','N'));face.append(dial,arrow);let heading=0,read=false,manual=false;
 const bearing=()=>{const dl=rad(39.8262-lon),k=rad(21.4225);return (Math.atan2(Math.sin(dl),Math.cos(rad(lat))*Math.tan(k)-Math.sin(rad(lat))*Math.cos(dl))*180/Math.PI+360)%360};
-const point=()=>{queueMicrotask(()=>align());dial.style.transform=`rotate(${-heading}deg)`;arrow.style.transform=`rotate(${bearing()-heading}deg)`;info.textContent=`${Math.round(bearing())}° from North, for ${place}`};
-const turn=e=>{let h=e.webkitCompassHeading??(e.absolute&&e.alpha!=null?360-e.alpha+(screen.orientation?.angle||0):null);if(h==null||manual)return;read=true;heading=(heading+(((h+fine-heading)%360+540)%360-180)*.3+360)%360;status.textContent='Compass is on. Turn until 🕋 is at the top.';point()};
+const write=(e,t)=>{if(e.textContent!==t)e.textContent=t},point=()=>{queueMicrotask(()=>align());dial.style.transform=`rotate(${-heading}deg)`;arrow.style.transform=`rotate(${bearing()-heading}deg)`;write(info,`${Math.round(bearing())}° from North, for ${place}`)};
+let frame=0,drawn=-999,party_=0;const turn=e=>{let h=e.webkitCompassHeading??(e.absolute&&e.alpha!=null?360-e.alpha+(screen.orientation?.angle||0):null);if(h==null||manual)return;read=true;heading=(heading+(((h+fine-heading)%360+540)%360-180)*.3+360)%360;write(status,'Compass is on. Turn until 🕋 is at the top.');if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(Math.abs(((heading-drawn+540)%360)-180)>=1){drawn=heading;point()}})};
 // drag the circle by hand when there is no working sensor
 face.style.touchAction='none';let drag=null;const angle=e=>{const q=face.getBoundingClientRect();return Math.atan2(e.clientY-q.top-q.height/2,e.clientX-q.left-q.width/2)*180/Math.PI};
 face.onpointerdown=e=>{manual=true;drag=angle(e);face.setPointerCapture(e.pointerId)};face.onpointermove=e=>{if(drag==null)return;const x=angle(e);heading=(heading-(x-drag)+360)%360;drag=x;point()};face.onpointerup=face.onpointercancel=()=>{drag=null};
@@ -382,8 +382,8 @@ dial.innerHTML="<svg viewBox='0 0 200 200' text-anchor='middle' fill='#6b4a0b' f
 const banner=el('h3','', 'aligned-text');banner.setAttribute('role','status');face.after(banner);
 let fine=0,on=false;try{fine=+localStorage.getItem('dream-fine')||0}catch(e){}
 function align(){const off=((bearing()-heading+540)%360)-180,live=read&&!manual,hit=live&&Math.abs(off)<=(on?5:3);
- banner.textContent=!live?'':hit?'✨ You are facing the Qibla! ✨':(off>0?'Turn right ➡ ':'⬅ Turn left ')+Math.round(Math.abs(off))+'°';
- if(hit&&!on){navigator.vibrate?.([150,80,150]);burst()}on=hit;face.classList.toggle('hit',hit)}
+ write(banner,!live?'':hit?'✨ You are facing the Qibla! ✨':(off>0?'Turn right ➡ ':'⬅ Turn left ')+Math.round(Math.abs(off))+'°');
+ if(hit&&!on&&Date.now()-party_>10000){party_=Date.now();navigator.vibrate?.([150,80,150]);burst()}on=hit;face.classList.toggle('hit',hit)}
 const tune=el('div',undefined,'picks'),note=el('small');const adjust=n=>{const step=n-fine;fine=n;heading=(heading+step+360)%360;try{localStorage.setItem('dream-fine',fine)}catch(e){}note.textContent='Fine-tune: '+(fine>0?'+':'')+fine+'°';point()};
 tune.append(candy('− 1°',()=>adjust(fine-1)),note,candy('+ 1°',()=>adjust(fine+1)));note.textContent='Fine-tune: '+(fine>0?'+':'')+fine+'°';status.after(tune);
 function setPlace(a,o,name,code){lat=a;lon=o;place=name;cc=code||'';tz=undefined;try{localStorage.setItem('dream-place',JSON.stringify({lat,lon,place,cc}))}catch(e){}picker();point();loadPray()}
@@ -469,6 +469,13 @@ function draw(){const v=q(),left=30-v.juz.length,grid=el('div',undefined,'juz'),
  plan.replaceChildren(tracker(v),el('h3','🌙 My khatma: '+v.juz.length+' of 30 juz'),el('small','Tap a number when you finish that juz'),grid,el('p','Finish in:'),days,el('p',left?'Read about '+Math.ceil(604*left/30/v.days)+' pages a day if you give the rest '+v.days+' days.':'🎉 Khatma complete!'),el('p','✅ Read: '+states.filter(x=>x===1).length+' surahs · 🏅 Memorised: '+states.filter(x=>x===2).length),jr,btn('🔄 Reset',()=>{if(sure(event)){s.quran={};save();draw();read()}}))}
 const old=render;let owner=s;render=()=>{old();if(owner!==s){owner=s;view=null;read()}draw()};
 draw();open();
+})();
+</script>
+<script>
+(()=>{ // prayer times, Qibla and Quran together
+const live=[...document.querySelectorAll('.panel.live')],find=t=>live.find(p=>p.querySelector('h2').textContent.includes(t));
+const g=el('div');g.id='worship';g.append(el('h2','🌙 My worship corner'),find('Prayer times'),find('Qibla'),document.querySelector('.panel.quran'));
+g.firstChild.style.textAlign='center';document.querySelector('main').prepend(g);
 })();
 </script>
 </body></html>
