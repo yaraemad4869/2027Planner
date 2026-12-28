@@ -7,7 +7,19 @@ const cats=['🌙 Faith','💗 Self-care','🌱 Health','📚 Learning','💻 Ca
 const routines=[['🌙 Fajr prayer',0],['🌙 Dhuhr prayer',0],['🌙 Asr prayer',0],['🌙 Maghrib prayer',0],['🌙 Isha prayer',0],['📖 Quran: one page',0],['🤲 Memorize/review 3 hadiths',0],['💧 Drink water regularly',2],['🥗 Balanced meals',2],['🚶 Move or stretch',2],['🛌 Sleep 7–9 hours (adults)',2],['🧼 Hygiene & skincare',1],['🌸 Rest / something enjoyable',1],['🧹 Tidy room & essentials',6],['🗣️ English practice',3],['💻 Technical skill practice',4],['💰 Income-building action',5],['📝 Plan tomorrow & reflect',1]];
 const initialGoals=[['🌙 Quran & hadith memorization',0],['🕌 Consistent worship',0],['💻 Build job-ready technical skills',0],['💼 Secure a higher-paying role',0],['💰 Build freelance income',0],['🗣️ English toward C1',0],['🇩🇪 German A1 → A2',0],['🌍 French, Spanish & Italian basics',0],['🤟 Egyptian sign language',0],['🌸 Fitness & self-care',0],['📚 Reading & personal growth',0]];
 const fresh=()=>({days:{},goals:initialGoals.map(x=>[...x]),target:240000,earned:0,theme:'light',months:{},weeks:{}});var cur='EGP';try{cur=localStorage.getItem('dream-cur')||'EGP'}catch(e){}let dreamKey='dream2027';let s=fresh(),storageOK=true;try{let raw=localStorage.getItem('dream2027');if(raw)s=JSON.parse(raw)}catch(e){storageOK=false}function save(){try{localStorage.setItem(dreamKey,JSON.stringify(s))}catch(e){storageOK=false;document.querySelector('.foot').textContent='Local saving unavailable. Use Backup to keep your progress.'}}
-const TY=Math.max(2026,new Date().getFullYear());let now=new Date();now=new Date(Math.max(+new Date(2026,0,1),Math.min(+new Date(TY+1,11,31,12),+now)));let Y=now.getFullYear(),m=now.getMonth(),d=now.getDate();const mk=()=>Y===2027?m:Y+'-'+m;const key=(m,d)=>`${Y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const date=()=>key(m,d);const days=()=>new Date(Y,m+1,0).getDate();function daydata(k){return s.days[k]??=( {checks:{},extra:[],journal:''} )}function weekkey(){let a=new Date(Y,m,d);a.setDate(a.getDate()-(a.getDay()+6)%7);return a.getFullYear()+'-'+(a.getMonth()+1)+'-'+a.getDate()}
+const TY=Math.max(2026,new Date().getFullYear());let now=new Date();now=new Date(Math.max(+new Date(2026,0,1),Math.min(+new Date(TY+1,11,31,12),+now)));let Y=now.getFullYear(),m=now.getMonth(),d=now.getDate();const mk=()=>Y+'-'+m;const key=(m,d)=>`${Y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const date=()=>key(m,d);
+// Money, dream goals and money goals are stored per year in s.years; s.goals etc. point at the year on screen.
+function adopt(v){
+ if(!v.years){const now_=new Date().getFullYear(),ticked=Object.entries(v.days||{}).filter(([k,x])=>+k.slice(0,4)<=now_&&Object.values(x.checks||{}).some(Boolean)).map(([k])=>+k.slice(0,4));
+  v.years={[ticked.length?Math.max(...ticked):Math.max(2026,now_)]:{goals:v.goals||initialGoals.map(x=>[...x]),target:v.target||240000,earned:v.earned||0,cash:v.cash||[]}}}
+ for(const k of ['months','stars','mpicks'])for(const [a,x] of Object.entries(v[k]||{}))if(/^\d{1,2}$/.test(a)){v[k]['2027-'+a]??=x;delete v[k][a]}
+ const year=()=>v.years[Y]??=newyear(v.years);
+ for(const k of ['goals','target','earned','cash']){delete v[k];Object.defineProperty(v,k,{get:()=>year()[k],set:x=>{year()[k]=x},configurable:true})}
+ return v}
+// a new year keeps the same goals and targets, with progress back at zero
+function newyear(all){const ys=Object.keys(all).map(Number).sort((a,b)=>a-b),from=all[ys.filter(y=>y<Y).pop()??ys[0]];
+ return from?{goals:from.goals.map(([n])=>[n,0]),target:from.target,earned:0,cash:from.cash.map(c=>({n:c.n,t:c.t,h:0}))}:{goals:initialGoals.map(x=>[...x]),target:240000,earned:0,cash:[]}}
+s=adopt(s);const days=()=>new Date(Y,m+1,0).getDate();function daydata(k){return s.days[k]??=( {checks:{},extra:[],journal:''} )}function weekkey(){let a=new Date(Y,m,d);a.setDate(a.getDate()-(a.getDay()+6)%7);return a.getFullYear()+'-'+(a.getMonth()+1)+'-'+a.getDate()}
 function list(k){let v=daydata(k);return [...routines.map(([name,cat],i)=>({name,cat,id:'r'+i})).filter(t=>!/^r1[4-7]$/.test(t.id)),...v.extra]}
 function el(tag,txt,cls){let a=document.createElement(tag);if(txt!==undefined)a.textContent=txt;if(cls)a.className=cls;return a}function btn(txt,fn){let b=el('button',txt);b.type='button';b.onclick=fn;return b}function sure(e){const b=e.currentTarget;if(b.dataset.armed){delete b.dataset.armed;b.innerHTML=b.dataset.label;return true}b.dataset.armed=1;b.dataset.label=b.innerHTML;b.textContent='Tap again to confirm';setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.innerHTML=b.dataset.label}},3000);return false}function burst(){for(let i=0;i<25;i++){let a=el('span',['🎀','✨','🌸','⭐','💖'][i%5],'confetti');a.style.left=Math.random()*100+'vw';a.style.animationDelay=Math.random()*.5+'s';document.body.append(a);setTimeout(()=>a.remove(),2500)}}
 function theme(){document.documentElement.dataset.theme=s.theme;$('theme').innerHTML=s.theme==='dark'?'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';$('theme').setAttribute('aria-label',s.theme==='dark'?'Light mode':'Dark mode')}$('theme').onclick=()=>{s.theme=s.theme==='dark'?'light':'dark';theme();save();renderTasks()};
@@ -19,7 +31,30 @@ function money(){ $('target').value=s.target;$('earned').value=s.earned;let p=Ma
 $('prev').onclick=()=>{if(m>0){m--;d=Math.min(d,days());render()}};$('next').onclick=()=>{if(m<11){m++;d=Math.min(d,days());render()}};$('today').onclick=()=>{let n=new Date();m=n.getFullYear()===2027?n.getMonth():0;d=n.getFullYear()===2027?n.getDate():1;render()};$('celebrate').onclick=burst;cats.forEach((n,i)=>{let o=el('option',n);o.value=i;$('taskcat').append(o)});
 $('addtask').onsubmit=e=>{e.preventDefault();let name=$('taskname').value.trim();if(!name)return;daydata(date()).extra.push({name,cat:+$('taskcat').value,id:'e'+Date.now()});$('taskname').value='';save();renderTasks()};$('addgoal').onsubmit=e=>{e.preventDefault();let n=$('goalname').value.trim();if(n){s.goals.push([n,0]);$('goalname').value='';save();renderGoals()}};
 $('journal').oninput=()=>{daydata(date()).journal=$('journal').value;save()};$('reflection').oninput=()=>{s.months[mk()]=$('reflection').value;save()};$('focus').oninput=()=>{s.weeks[weekkey()]=$('focus').value;save()};$('target').onchange=()=>{s.target=Math.max(1,+$('target').value||1);save();money()};$('earned').onchange=()=>{s.earned=Math.max(0,+$('earned').value||0);save();money()};$('addincome').onsubmit=e=>{e.preventDefault();s.earned+=+$('income').value;$('income').value='';save();money();burst()};
-$('export').onclick=()=>{let a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.download='DreamLife'+TY+'-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('import').onclick=event=>{if(sure(event))$('file').click()};$('file').onchange=async()=>{try{let v=JSON.parse(await $('file').files[0].text());if(!v.days||!Array.isArray(v.goals)||!v.months||!v.weeks)throw Error();s=v;render()}catch(e){alert('Invalid backup file.')} $('file').value=''};render();if(!storageOK)document.querySelector('.foot').textContent='Local saving unavailable. Use Backup to keep your progress.';
+// Backup holds the selected person's data plus the settings saved outside it
+const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const users=()=>{try{const v=JSON.parse(read('dream-names'));if(Array.isArray(v)&&v.length)return v}catch(e){}return['Yara','Mayar','Ayah']};
+const me=()=>dreamKey==='dream2027'?users()[0]:dreamKey.slice('dream2027-'.length);
+const parse=t=>{try{return JSON.parse(t)}catch(e){return null}};
+$('export').onclick=()=>{const t=new Date(),stamp=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+ const out={app:'dream-life',version:2,savedAt:stamp,user:me(),data:s,settings:{currency:cur,place:parse(read('dream-place')),compass:read('dream-fine'),quranLook:parse(read('dream-quran-look'))}};
+ let a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='DreamLife-'+out.user+'-'+stamp+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('import').onclick=event=>{if(sure(event))$('file').click()};
+const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const good=v=>obj(v)&&obj(v.days)&&obj(v.months)&&obj(v.weeks)&&(obj(v.years)?Object.values(v.years).every(y=>obj(y)&&Array.isArray(y.goals)&&Array.isArray(y.cash)):Array.isArray(v.goals));
+$('file').onchange=async()=>{try{const file=$('file').files[0];if(!file)return;const v=JSON.parse(await file.text()),full=v.app==='dream-life',data=full?v.data:v;if(!good(data))throw Error();
+ const names=users(),name=String((full&&v.user)||me()).trim();let i=names.findIndex(n=>n.toLowerCase()===name.toLowerCase());
+ if(!confirm('Replace '+name+'’s saved data with this backup'+(full?' from '+v.savedAt:'')+'?'))return;
+ if(i<0)i=names.push(name)-1;
+ try{localStorage.setItem(i?'dream2027-'+names[i]:'dream2027',JSON.stringify(data))}catch(e){if(storageOK){alert('Not enough space in this browser to restore. Nothing was changed.');return}s=adopt(data);render();return}
+ localStorage.setItem('dream-names',JSON.stringify(names));localStorage.setItem('dream-who',i);
+ const o=(full&&v.settings)||{};
+ if(/^[A-Z]{3}$/.test(o.currency))localStorage.setItem('dream-cur',o.currency);
+ if(o.place)localStorage.setItem('dream-place',JSON.stringify(o.place));
+ if(o.compass!=null)localStorage.setItem('dream-fine',o.compass);
+ if(o.quranLook)localStorage.setItem('dream-quran-look',JSON.stringify(o.quranLook));
+ location.reload()}catch(e){alert('Invalid backup file.')}finally{$('file').value=''}};
+render();if(!storageOK)document.querySelector('.foot').textContent='Local saving unavailable. Use Backup to keep your progress.';
 </script><link href="https://fonts.googleapis.com/css2?family=Chewy&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff0f8;--line:#ffb3d9;--accent:#c2187a;--ink:#3b2462}
@@ -249,7 +284,7 @@ const lists=pickers.map(([box,add])=>{const l=el('div');box.append(...add,l);ret
 function draw(){s.skills??=[];s.langs??=[];s.cash??=[];
  lists[0].replaceChildren(...s.skills.map((x,i)=>{const g=el('div',undefined,'goal'),w=el('div',undefined,'hearts');for(let k=1;k<=10;k++){const b=btn(k*10<=x.p?'⭐':'☆',()=>{x.p=x.p===k*10?(k-1)*10:k*10;done();if(x.p===100)burst()});b.setAttribute('aria-label',x.n+' '+k*10+'%');w.append(b)}g.append(el('b',x.n),w,el('small',x.p+'% '),remove(s.skills,i));return g}));
  lists[1].replaceChildren(...s.langs.map((x,i)=>{const g=el('div',undefined,'goal'),w=el('div',undefined,'picks');['A1','A2','B1','B2','C1','C2'].forEach(v=>{const has=x.done.includes(v),b=btn((has?'🏅 ':'🔒 ')+v,()=>{x.done=has?x.done.filter(y=>y!==v):[...x.done,v];done();if(!has)burst()});b.setAttribute('aria-pressed',has);if(has)b.className='on';w.append(b)});g.append(el('b',x.n),w,el('small',x.done.length+' of 6 levels '),remove(s.langs,i));return g}));
- lists[2].replaceChildren(...s.cash.map((x,i)=>{const g=el('div',undefined,'goal'),w=el('div',undefined,'picks'),bar=el('div',undefined,'bar'),f=el('i');f.style.width=Math.min(100,100*x.h/x.t)+'%';bar.append(f);
+ lists[2].replaceChildren(el('small','Goals for '+Y),...s.cash.map((x,i)=>{const g=el('div',undefined,'goal'),w=el('div',undefined,'picks'),bar=el('div',undefined,'bar'),f=el('i');f.style.width=Math.min(100,100*x.h/x.t)+'%';bar.append(f);
   [100,500,-100].forEach(n=>w.append(btn((n>0?'🪙 +':'↩ ')+n,()=>{x.h=Math.max(0,x.h+n);done()})));
   [1000,5000,20000].forEach(n=>{const b=btn('🎯 '+n,()=>{x.t=n;done()});if(x.t===n)b.className='on';w.append(b)});
   g.append(el('b',x.n),bar,el('small',x.h+' of '+x.t+' '+cur),w,remove(s.cash,i));return g}))}
@@ -257,7 +292,7 @@ function draw(){s.skills??=[];s.langs??=[];s.cash??=[];
 // Yara, Mayar and Ayah
 const who=el('div',undefined,'picks');who.id='who';who.style.justifyContent='center';document.querySelector('.hero').before(who);
 let names=['Yara','Mayar','Ayah'];try{const v=JSON.parse(localStorage.getItem('dream-names'));if(Array.isArray(v))names=v}catch(e){}
-function choose(i){dreamKey=i?'dream2027-'+names[i]:'dream2027';let v;try{v=JSON.parse(localStorage.getItem(dreamKey))}catch(e){}s=v||fresh();try{localStorage.setItem('dream-who',i)}catch(e){}
+function choose(i){dreamKey=i?'dream2027-'+names[i]:'dream2027';let v;try{v=JSON.parse(localStorage.getItem(dreamKey))}catch(e){}s=adopt(v||fresh());try{localStorage.setItem('dream-who',i)}catch(e){}
  who.replaceChildren(...names.map((n,k)=>{const b=btn(n,()=>choose(k));if(k===i)b.className='on';b.setAttribute('aria-pressed',k===i);return b}),adder(),...(names.length>1?[remover(i)]:[]));render()}
 function remover(current){const x=el('details'),w=el('div',undefined,'picks');x.append(el('summary','➖ Remove user'),el('small','This deletes that user’s saved progress.'),w);
  names.forEach((n,k)=>w.append(btn('🗑 '+n,()=>{if(!sure(event))return;const keep=names[current===k?(k?0:1):current];
@@ -311,8 +346,8 @@ document.querySelectorAll('button').forEach(b=>{if(/^(➕|🥛 Add|🫙 Add)/.te
 </style>
 <script>
 (()=>{
-const score=(v,k)=>['target','t','theme','id','cat'].includes(k)?0:typeof v==='number'?v:Array.isArray(v)?v.reduce((a,x)=>a+score(x),0):v&&typeof v==='object'?Object.entries(v).reduce((a,[k,x])=>a+score(x,k),0):v?1:0;
-let at={x:innerWidth/2,y:innerHeight/2},before=score(s),who=dreamKey,wait=false;
+const score=(v,k)=>['target','t','theme','id','cat','hijriAdj','period','periods','periodLen'].includes(k)?0:typeof v==='number'?v:Array.isArray(v)?v.reduce((a,x)=>a+score(x),0):v&&typeof v==='object'?Object.entries(v).reduce((a,[k,x])=>a+score(x,k),0):v?1:0;
+let at={x:innerWidth/2,y:innerHeight/2},before=score(s),who=dreamKey,year=Y,wait=false;
 const sparkle=(x,y,n)=>{for(let i=0;i<n;i++){const e=el('span',['💖','✨','⭐','🌸','🍭','🦄'][i%6]);e.style.cssText=`position:fixed;left:${x}px;top:${y}px;z-index:130;pointer-events:none;font-size:24px`;document.body.append(e);e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.random()*220-110}px,${Math.random()*220-150}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:900}).onfinish=()=>e.remove()}};
 function party(){
  document.querySelectorAll('.cheer,.balloon').forEach(e=>e.remove());
@@ -321,8 +356,8 @@ function party(){
  const c=el('div',words[Math.random()*words.length|0],'cheer');c.setAttribute('role','status');document.body.append(c);setTimeout(()=>c.remove(),1800);
  ['🎈','🎈','🎈'].forEach((t,i)=>{const b=btn(t,()=>{const r=b.getBoundingClientRect();b.remove();sparkle(r.x,r.y,10)});b.className='balloon';b.setAttribute('aria-label','Pop balloon');b.style.cssText=`left:${12+i*32}%;bottom:8px;filter:hue-rotate(${i*110}deg)`;document.body.append(b);setTimeout(()=>b.remove(),3500)});
 }
-document.addEventListener('pointerdown',e=>{at={x:e.clientX,y:e.clientY};if(!e.target.closest('.balloon')){before=score(s);who=dreamKey}},true);
-const check=e=>{if(e.target.closest?.('.balloon')||wait)return;wait=true;setTimeout(()=>{wait=false;const now=score(s);if(dreamKey===who&&now>before)party();before=now;who=dreamKey})};
+document.addEventListener('pointerdown',e=>{at={x:e.clientX,y:e.clientY};if(!e.target.closest('.balloon')){before=score(s);who=dreamKey;year=Y}},true);
+const check=e=>{if(e.target.closest?.('.balloon')||wait)return;wait=true;setTimeout(()=>{wait=false;const now=score(s);if(dreamKey===who&&Y===year&&now>before)party();before=now;who=dreamKey;year=Y})};
 ['click','change','pointerup'].forEach(t=>document.addEventListener(t,check,true));
 })();
 </script>
@@ -420,7 +455,7 @@ function auto(code){const c=Object.entries({EGP:'EG',SAR:'SA',AED:'AE',KWD:'KW',
 function picker(){const w=el('div');[['Cairo',30.044,31.236],['Beni Suef',29.066,31.099],['Giza',30.013,31.209],['Alexandria',31.2,29.919],['Mansoura',31.041,31.378],['Tanta',30.787,31],['Zagazig',30.588,31.502],['Damietta',31.417,31.813],['Port Said',31.265,32.302],['Ismailia',30.596,32.272],['Suez',29.967,32.55],['Fayoum',29.31,30.842],['Minya',28.11,30.75],['Asyut',27.181,31.184],['Sohag',26.557,31.695],['Luxor',25.687,32.64],['Aswan',24.089,32.9],['Hurghada',27.258,33.812],['Sharm El Sheikh',27.916,34.33]].forEach(([c,a,o])=>{const b=candy(c,()=>setPlace(a,o,c,'EG'));if(c===place)b.classList.add('on');w.append(b)});
  const q=el('input',undefined,'field'),found=el('div'),find=candy('🔎 Find city',async()=>{const n=q.value.trim();if(!n)return;found.textContent='Searching…';
   try{const v=await get('https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&name='+encodeURIComponent(n));found.replaceChildren(...(v.results||[]).map(x=>candy([x.name,x.admin1,x.country].filter(Boolean).join(', '),()=>{setPlace(x.latitude,x.longitude,x.name,x.country_code);auto(x.country_code)})));if(!v.results)found.textContent='No city found.'}catch(e){found.textContent='Couldn’t search. Check the internet.'}});
- q.placeholder='Any city in the world';q.setAttribute('aria-label',q.placeholder);cities.replaceChildren(el('summary','🏙 City: '+place),candy('📍 My city',locate),q,find,found,el('p','Egypt'),w);cities.open=false}
+ q.placeholder='Any city in the world';q.setAttribute('aria-label',q.placeholder);cities.replaceChildren(el('summary','City: '+place),candy('📍 My city',locate),q,find,found,el('p','Egypt'),w);cities.open=false}
 picker();
 point();showPrices();loadFx();loadGold();loadPray();
 setInterval(tick,1000);setInterval(loadGold,60000);setInterval(loadFx,3600000);
@@ -530,7 +565,7 @@ const old=$('badges').closest('.panel');old.id='milestones';document.querySelect
 const grid=el('div',undefined,'miles');old.replaceChildren(el('h2','🏆 My milestones'),grid);
 const hold=el('div');hold.id='badges';hold.hidden=true;old.append(hold);
 function miles(){const days=Object.values(s.days||{}),ticks=f=>days.reduce((a,v)=>a+Object.entries(v.checks||{}).filter(([k,x])=>x&&f(k)).length,0),q=s.quran||{},states=Object.values(q.surah||{});
- const list_=[['🌱','First steps',ticks(()=>true),1],['⭐','Task star',ticks(()=>true),100],['🕌','Prayer lanterns',ticks(k=>/^r[0-4]$/.test(k)),50],['💧','Water days',ticks(k=>k==='r7'),30],['🎨','Drawings',days.filter(v=>v.draw).length,10],['💖','Dreams reached',(s.goals||[]).filter(g=>g[1]===100).length,3],['🎓','Skills finished',(s.skills||[]).filter(x=>x.p===100).length,5],['🌍','Language levels',(s.langs||[]).reduce((a,x)=>a+x.done.length,0),6],['💰','Money jar '+cur,s.earned||0,s.target||1],['📖','Surahs read',states.filter(x=>x===1||x===2).length,114],['🏅','Surahs memorised',states.filter(x=>x===2).length,114],['🌙','Khatma juz',(q.juz||[]).length,30],['📗','Quran pages',days.reduce((a,v)=>a+(v.part?.r5||0),0),604],['📚','Books finished',(s.books||[]).filter(x=>x.st===2).length,12],['🏋️','Workouts done',days.reduce((a,v)=>a+(v.workouts||[]).length,0),50]];
+ const list_=[['🌱','First steps',ticks(()=>true),1],['⭐','Task star',ticks(()=>true),100],['🕌','Prayer lanterns',ticks(k=>/^r[0-4]$/.test(k)),50],['💧','Water days',ticks(k=>k==='r7'),30],['🎨','Drawings',days.filter(v=>v.draw).length,10],['💖','Dreams reached',Object.values(s.years||{}).flatMap(y=>y.goals).filter(g=>g[1]===100).length,3],['🎓','Skills finished',(s.skills||[]).filter(x=>x.p===100).length,5],['🌍','Language levels',(s.langs||[]).reduce((a,x)=>a+x.done.length,0),6],['💰','Money jar '+cur,s.earned||0,s.target||1],['📖','Surahs read',states.filter(x=>x===1||x===2).length,114],['🏅','Surahs memorised',states.filter(x=>x===2).length,114],['🌙','Khatma juz',(q.juz||[]).length,30],['📗','Quran pages',days.reduce((a,v)=>a+(v.part?.r5||0),0),604],['📚','Books finished',(s.books||[]).filter(x=>x.st===2).length,12],['🥣','Fasting days',Object.entries(s.days||{}).filter(([k,v])=>v.fast&&new Date(k+'T00:00')<=new Date()).length,30],['🏋️','Workouts done',days.reduce((a,v)=>a+(v.workouts||[]).length,0),50]];
  grid.replaceChildren(...list_.map(([icon,name,n,goal])=>{const got=n>=goal,c=el('div',undefined,'mile'+(got?' got':'')),bar=el('div',undefined,'bar'),f=el('i');f.style.width=Math.min(100,100*n/goal)+'%';bar.append(f);c.append(el('b',got?icon:'🔒'),el('span',name),bar,el('small',Math.min(n,goal).toLocaleString()+' of '+goal.toLocaleString()+(got?' 🎉':'')));return c}))}
 const r=render,sv=save;render=()=>{r();miles()};save=(...a)=>{const out=sv(...a);miles();return out};
 miles();
@@ -662,6 +697,7 @@ if(garden&&goals)garden.after(goals);
 (()=>{ // current year in the titles, and a table of contents
 const titles=()=>{ // follow the year shown in the calendar
 document.title='Dream Life • '+Y;
+$('goals').previousElementSibling.textContent='Goals for '+Y+' · tap the hearts as you go';
 document.querySelector('.brand').textContent='✿ DREAM CLUB · '+Y;
 document.querySelector('.hero h1').textContent='Dream Life '+Y;
 $('earned').previousElementSibling.textContent='Earned in '+Y+' ('+cur+')';
@@ -674,4 +710,149 @@ open.id='toc';open.setAttribute('aria-label','Contents');open.innerHTML='<svg vi
 document.body.append(menu,open);
 })();
 </script>
+<style>
+#hijri .calendar .day{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:56px;padding:4px 0;line-height:1.1;font-size:18px;border-radius:16px}
+#hijri .day small{font:10px Quicksand,sans-serif;color:inherit}#hijri .day em{font-style:normal;font-size:11px;min-height:13px}
+#hijri .day.eid,#hijri .key .eid{background:#ffb8dc;color:#3b2462}#hijri .day.holy,#hijri .key .holy{background:#fff2b3;color:#3b2462}
+#hijri .day.white,#hijri .key .white{background:#9fd3ff;color:#3b2462}#hijri .day.ramadan,#hijri .key .ramadan{background:#d9c4ff;color:#3b2462}
+#hijri .weekday.sunnah{font-weight:700;font-size:15px;color:var(--ink)}
+#hijri .day.now{border-style:dashed;border-color:var(--ink)}#hijri .day.selected{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#hijri .key span{border-radius:99px;padding:3px 10px;font-size:12px}
+#hijri h3,#hijri .center{text-align:center}#hijri .picks{justify-content:center}#hijri button:disabled{opacity:.6;cursor:default}
+#tocmenu button{color:#3b2462;background:#ffd6ec;border-color:#fff}#tocmenu button:nth-child(4n+2){background:#fff2b3}#tocmenu button:nth-child(4n+3){background:#c9f5e8}#tocmenu button:nth-child(4n){background:#e3d4ff}
+</style>
+<script>
+(()=>{ // Islamic calendar, important days and fasting
+const names=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Shaban','Ramadan','Shawwal','Dhul Qadah','Dhul Hijjah'];
+const arabic=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const fmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+const hijri=x=>{const o={};fmt.formatToParts(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate()+(s.hijriAdj||0),12)).forEach(p=>o[p.type]=parseInt(p.value,10));return o};
+// kind: eid, holy, white, ramadan; no: fasting not allowed
+function info({month:M,day:D}){const r=(icon,text,kind,no)=>({icon,text,kind,no});
+ if(M===10&&D<=3)return r('🎉','Eid al-Fitr','eid',D===1);
+ if(M===12&&D===10)return r('🐑','Eid al-Adha','eid',true);
+ if(M===12&&D>=11&&D<=13)return r('🎈','Days of Tashreeq','eid',true);
+ if(M===12&&D===9)return r('⛰️','Day of Arafah','holy');
+ if(M===12&&D<9)return r('🕋','First ten days of Dhul Hijjah','holy');
+ if(M===9)return D===1?r('🌙','First day of Ramadan','ramadan'):D>20?r('✨','Last ten days of Ramadan','ramadan'):r('🌙','Ramadan','ramadan');
+ if(M===1&&D===1)return r('🌟','Islamic New Year','holy');
+ if(M===1&&D===9)return r('🤲','Tasu‘a','holy');
+ if(M===1&&D===10)return r('🤲','Ashura','holy');
+ if(M===3&&D===12)return r('💚','Mawlid an-Nabi','holy');
+ if(M===7&&D===27)return r('🌌','Isra and Mi‘raj','holy');
+ if(M===8&&D===15)return r('🌕','Mid-Shaban (also a white day)','holy');
+ if(D>=13&&D<=15)return r('🤍','White day (middle of the month)','white');
+ return null}
+const p=el('section',undefined,'panel');p.id='hijri';
+const at=n=>new Date(Y,m,d+n),inRange=x=>x>=new Date(2026,0,1)&&x<=new Date(TY+1,11,31);
+const go=x=>{if(!inRange(x))return;Y=x.getFullYear();m=x.getMonth();d=x.getDate();render()};
+const short=x=>x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function draw(){const sel=new Date(Y,m,d),today=new Date(),h=hijri(sel),i=info(h),v=daydata(date());today.setHours(0,0,0,0);
+ let first=0;while(first>-31&&hijri(at(first-1)).month===h.month)first--;
+ let end=0;while(end<31&&hijri(at(end+1)).month===h.month)end++;
+ const nav=el('div',undefined,'picks');nav.append(btn('‹ Past month',()=>go(at(first-1))),btn('Next month ›',()=>go(at(end+1))));
+ const grid=el('div',undefined,'calendar');['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(n=>grid.append(el('div',n,n==='Mon'||n==='Thu'?'weekday sunnah':'weekday')));
+ for(let k=(at(first).getDay()+6)%7;k>0;k--)grid.append(el('div'));
+ for(let n=first;n<=end;n++){const x=at(n),hd=hijri(x),t=info(hd),fasted=s.days[key2(x)]?.fast,per=s.days[key2(x)]?.period;
+  const b=btn('',()=>go(x));b.className='day'+(t?' '+t.kind:'')+(n===0?' selected':'')+(+x===+today?' now':'');
+  b.append(el('span',hd.day),el('small',x.getDate()+' '+x.toLocaleDateString('en-GB',{month:'short'})),el('em',(t?t.icon:'')+(fasted?'🥣':'')+(per?'🌸':'')));
+  b.setAttribute('aria-label',hd.day+' '+names[hd.month-1]+', '+short(x)+(t?', '+t.text:'')+(fasted?', fasting':'')+(per?', period':''));b.disabled=!inRange(x);grid.append(b)}
+ const legend=el('div',undefined,'picks key');[['eid','Eid'],['holy','Special day'],['white','White days'],['ramadan','Ramadan']].forEach(([c,t])=>legend.append(el('span',t,c)));legend.append(el('span','🌸 Period'));
+ // fasting
+ const future=sel>today,no=i?.no||v.period,fast=el('button',v.period?'🌸 No fasting during your period':no?'🚫 No fasting on this day':v.fast?(future?'⭐ Fast planned':'⭐ Fasted'):(future?'🥣 Plan to fast':'🥣 I am fasting'));
+ fast.type='button';fast.disabled=!!no;fast.className=v.fast&&!no?'add on':'add';fast.setAttribute('aria-pressed',!!v.fast&&!no);
+ fast.onclick=()=>{v.fast=!v.fast;save();if(v.fast)burst();render()};
+ const wd=sel.getDay(),tip=no?'':h.month===9?'Ramadan fasting.':(wd===1||wd===4)?'Monday and Thursday are sunnah fasting days.':h.month===10?'Six days of Shawwal are sunnah to fast.':'';
+ const count=Object.entries(s.days).filter(([k,x])=>{if(!x.fast)return false;const day=new Date(k+'T00:00');if(day>today)return false;const a=hijri(day);return a.month===h.month&&a.year===h.year}).length;
+ const center=el('div',undefined,'center');center.append(fast,el('br'),el('small',(tip?tip+' ':'')+count+' days fasted in '+names[h.month-1]+' '+h.year));
+ // next important days
+ const next=el('div',undefined,'picks');let found=0,last='';for(let n=1;n<=400&&found<4;n++){const x=at(n);if(!inRange(x))break;const t=info(hijri(x));if(t&&t.text!==last&&t.text!=='Ramadan'){next.append(btn(t.icon+' '+t.text+' · '+short(x),()=>go(x)));found++}last=t?.text||''}
+ const adj=el('div',undefined,'picks'),shift=n=>{s.hijriAdj=Math.max(-2,Math.min(2,(s.hijriAdj||0)+n));save();render()};
+ adj.append(btn('− 1 day',()=>shift(-1)),el('small','Moon sighting: '+((s.hijriAdj||0)>0?'+':'')+(s.hijriAdj||0)),btn('+ 1 day',()=>shift(1)));
+ p.replaceChildren(el('h2','🗓 Islamic calendar'),el('h3',h.day+' '+names[h.month-1]+' '+h.year+' · '+arabic[h.month-1]),el('p',short(sel)+(i?' · '+i.icon+' '+i.text:''),'center'),nav,grid,legend,center,el('h3','Coming next'),next,adj,el('small','Dates follow the Umm al-Qura calendar. If Egypt’s announced date differs, adjust it here.'))}
+const key2=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+$('worship').firstElementChild.after(p);
+const old=render;render=()=>{old();draw()};draw();
+// contents button at the top of the page
+const contents=btn('Contents',()=>$('toc').click());contents.className='add';$('theme').before(contents);
+})();
+</script>
+<style>
+.shine{position:relative;overflow:hidden;text-align:center;color:#3b2462;border:3px solid #fff;outline:3px dashed #ff6fb5;border-radius:30px;padding:16px;margin:14px 4px;background:linear-gradient(110deg,#ffb8dc,#fff2b3,#d9c4ff,#ffd6ec,#ffb8dc);background-size:300% 100%;animation:shimmer 6s linear infinite;box-shadow:0 0 24px #ff6fb588}
+.shine::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff77,transparent);animation:sweep 3s ease-in-out infinite;pointer-events:none}
+.shine b{display:block;font:24px Chewy,cursive}.shine p{margin:6px 0}.shine small{color:#3b2462}
+@keyframes shimmer{to{background-position:300% 0}}@keyframes sweep{60%,100%{left:130%}}
+#period,#period .picks{text-align:center;justify-content:center}
+#tasks .group.excused .sky{opacity:.4}
+@media(prefers-reduced-motion:reduce){.shine::after{display:none}}
+</style>
+<script>
+(()=>{ // period follow up: marked days live in s.days, so they are saved per person and backed up
+const p=el('section',undefined,'panel');p.id='period';
+const top=el('div',undefined,'shine');top.hidden=true;top.setAttribute('role','status');document.querySelector('.hero').after(top);
+const DAY=864e5,num=k=>Date.parse(k+'T00:00Z')/DAY,show=n=>new Date(n*DAY).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const marked=()=>Object.keys(s.days).filter(k=>s.days[k].period).map(num).sort((a,b)=>a-b);
+// s.periods holds {start,end}; end is null until she says it ended. s.days[k].period is rebuilt from it.
+const todayKey=()=>new Date().toLocaleDateString('en-CA'),iso=n=>new Date(n*DAY).toISOString().slice(0,10);
+function sync(){if(!s.periods){const a=[];marked().forEach(n=>{const l=a.at(-1);if(l&&n-num(l.end)<=2)l.end=iso(n);else a.push({start:iso(n),end:iso(n)})});s.periods=a}
+ s.periods.sort((a,b)=>a.start<b.start?-1:1);Object.values(s.days).forEach(x=>delete x.period);
+ periods().forEach(x=>{for(let n=x.start;n<=x.end;n++){const v=daydata(iso(n));v.period=true;v.fast=false}})}
+// an open period counts every day up to today
+const periods=()=>s.periods.map((x,i)=>{const next=s.periods[i+1];return{start:num(x.start),end:x.end?num(x.end):Math.min(num(todayKey()),next?num(next.start)-1:Infinity),open:!x.end,raw:x}});
+const ramadan=n=>{const x=new Date(n*DAY+DAY/2+(s.hijriAdj||0)*DAY);return parseInt(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{month:'numeric',timeZone:'UTC'}).format(x),10)===9};
+const words=['Allah knows your body and your heart. Resting is part of His mercy. 🤍','You are still close to Allah: your du‘a and dhikr are heard. ✨','Be gentle with yourself today, shining girl. 🌷','This is how Allah created you. There is nothing to feel shy or guilty about. 💖','Warm drink, soft blanket, sweet dhikr. You deserve care. 🫖'];
+const message=n=>[el('b','✨ Shine gently, beautiful ✨'),el('p',words[n%words.length]),el('p','No salah while on your period, and you don’t make those prayers up. No fasting either: make up missed Ramadan days later.'),el('p','You can still make du‘a, say dhikr and salawat, and listen to the Quran. 🤲'),el('small','When it ends, make ghusl and start praying again.')];
+function buttons(parts,{sel,today,all,open,cur_}){const act=(text,fn,on)=>{const b=btn(text,()=>{fn();sync();save();render()});b.className=on?'add on':'add';parts.push(b)};
+ if(open){const end=sel>=open.start&&sel<=today?sel:today;
+  parts.push(el('p','🩸 Period on since '+show(open.start)+' · '+(open.end-open.start+1)+(open.end===open.start?' day so far':' days so far')));
+  const len=s.periodLen||4,due=open.start+len-1,exp=el('div',undefined,'cycle');const c=el('div');c.append(el('span',due>=today?'Expected to end around':'It was expected to end around'),el('b',show(due)),el('span','after '+len+(len===1?' day':' days')));exp.append(c);
+  const edit=el('div',undefined,'picks'),input=el('input',undefined,'field name');input.type='number';input.min=1;input.max=15;input.value=len;input.inputMode='numeric';input.setAttribute('aria-label','Expected number of period days');edit.hidden=true;
+  const keep=()=>{const n=Math.round(+input.value);if(n>=1&&n<=15){s.periodLen=n;save();render()}else input.value=len};input.onkeydown=e=>{if(e.key==='Enter')keep()};edit.append(input,btn('💾 Save days',keep));
+  parts.push(exp,btn('✏️ Customize days',()=>{edit.hidden=!edit.hidden;if(!edit.hidden)input.focus()}),edit,el('br'));
+  if(open.end-open.start>=10)parts.push(el('p','Has it stopped? Press the button so your prayers aren’t skipped.'));
+  act('✅ It ended · last day '+show(end),()=>{open.raw.end=iso(end);burst()},true)}
+ else if(!cur_){if(sel<=today)act('🌸 My period started · '+show(sel),()=>s.periods.push({start:date(),end:null}));else parts.push(el('small','You can start it when the day comes.'))}
+ if(cur_&&!open&&cur_===all.at(-1))act('↩ It hasn’t ended yet',()=>{cur_.raw.end=null});
+ if(cur_){const del=btn('✖ Delete this period',()=>{if(sure(event)){s.periods.splice(s.periods.indexOf(cur_.raw),1);sync();save();render()}});parts.push(el('br'),del)}}
+function draw(){const v=daydata(date()),today=num(todayKey()),sel=num(date()),all=periods().filter(x=>x.start<=today),open=all.find(x=>x.open),cur_=all.find(x=>sel>=x.start&&sel<=x.end);
+ const lens=all.slice(1).map((x,i)=>x.start-all[i].start).filter(n=>n>=15&&n<=60).slice(-6),len=lens.length?Math.round(lens.reduce((a,b)=>a+b,0)/lens.length):28;
+ const last=all.filter(x=>x.start<=today).at(-1),next=last?last.start+len:null;
+ const parts=[el('h2','🌸 Period follow up'),el('small','Selected day: '+show(sel))];
+ if(v.period){const c=el('div',undefined,'shine');c.append(...message(sel));parts.push(c,el('h3','Day '+(sel-cur_.start+1)+' of this period'))}
+ buttons(parts,{sel,today,all,open,cur_});
+ const one=cur_||last,count=pre=>Object.keys(s.days).filter(k=>s.days[k].period&&k.startsWith(pre)).length;
+ const stats=el('div',undefined,'stats counts');[[cur_?'This period':'Last period',one?one.end-one.start+1:0],[new Date(Y,m,1).toLocaleDateString('en-GB',{month:'long'}),count(date().slice(0,7))],['In '+Y,count(Y+'-')]].forEach(([t,n])=>{const c=el('div',undefined,'stat');c.append(el('small',t),el('b',n),el('small',n===1?'day':'days'));stats.append(c)});
+ parts.push(el('h3','Period days'),stats);
+ if(last){const cyc=el('div',undefined,'cycle'),card=(label,value)=>{const c=el('div');c.append(el('span',label),el('b',value));cyc.append(c)};
+  card('Last period started',show(last.start));
+  card(next>=today?'Next one expected around':'It was expected around',show(next));
+  card(lens.length?'Average cycle':'Cycle until two periods are marked',len+' days');
+  const hist=el('div',undefined,'history');all.slice(-4).reverse().forEach(x=>{const n=x.end-x.start+1;hist.append(el('span',show(x.start)+' · '+n+(n===1?' day':' days')))});parts.push(cyc,hist);
+  if(next<today)parts.push(el('p','Cycles can move.'));else if(next-today<=2)parts.push(el('p','🎒 Pack your pads!'))}
+ const owed=marked().filter(n=>n<=today&&ramadan(n)).length,done=Math.min(owed,s.madeUp||0),step=n=>{s.madeUp=Math.max(0,Math.min(owed,done+n));save();render()};
+ if(owed){const row=el('div',undefined,'picks');row.append(btn('➖',()=>step(-1)),btn('🥣 I made up a day',()=>step(1)));parts.push(el('h3','🌙 Ramadan days to make up: '+(owed-done)),el('small',done+' of '+owed+' made up'),row)}
+ const reset=btn('🪄 Reset',()=>{if(sure(event)){s.periods=[];delete s.madeUp;sync();save();render()}});reset.className='reset';p.replaceChildren(...parts,reset);
+ top.hidden=!v.period;if(v.period)top.replaceChildren(...message(sel).slice(0,2),btn('🌸 Open my follow up',()=>p.scrollIntoView({behavior:'smooth'})))}
+// prayers are excused on period days
+function excuse(){const g=$('tasks').firstElementChild;if(!g||!daydata(date()).period)return;g.classList.add('excused');g.querySelectorAll('button').forEach(b=>b.disabled=true);g.querySelectorAll('.game').forEach(c=>c.onclick=null);g.append(el('p','🌸 Prayers are excused today. Dhikr and du‘a are yours.'))}
+const tasks=renderTasks;renderTasks=()=>{sync();tasks();excuse()};
+$('hijri').after(p);
+const old=render;render=()=>{sync();old();draw()};render();
+})();
+</script>
+<style>
+#toc{display:none}
+#tocmenu{top:calc(14px + env(safe-area-inset-top,0px));bottom:auto;max-height:80vh}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.counts .stat{min-width:0;padding:8px 4px;background:var(--soft)}.counts small{display:block}
+</style>
+<style>
+#period .cycle{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0;font-family:Chewy,cursive}
+#period .cycle>div{flex:1 1 130px;padding:14px 10px;border:3px dashed #ff6fb5;border-radius:36px 14px;background:var(--soft)}
+#period .cycle>div:nth-child(2){border-color:#2ec4b6;background:var(--mint);border-radius:14px 36px}
+#period .cycle>div:nth-child(3){border-color:#9b72ef;background:var(--lav)}
+#period .cycle span{display:block;font-size:16px}#period .cycle b{display:block;font-size:24px;font-weight:400}
+#period .history{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-family:Chewy,cursive;font-size:16px}
+#period .history span{border:3px solid #ffb627;border-radius:99px;padding:4px 14px}
+#period .picks[hidden]{display:none}
+</style>
 </body></html>
