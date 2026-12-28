@@ -881,20 +881,20 @@ const p=el('section',undefined,'panel quran');p.id='adhkar';
 const top=el('div'),plan=el('div'),reader=el('div');
 p.append(el('h2','🤲 Adhkar planner · الأذكار والآداب'),el('small','مختصر الأذكار والآداب · د. عبد المحسن القاسم'),top,plan,reader);$('treasure').after(p);p.after($('treasure'));
 const data=()=>{s.adhkar??={};const v=s.adhkar;v.st??={};v.plan??=30;return v};
-let view=null,page=0,doc=null,job=0,has=null; // has: is the book saved on this device (null = still checking)
+let view=null,page=0,doc=null,job=0,has=null,hosted=false; // has: is the book available (null = still checking); hosted: adhkar.pdf sits next to this page
 const file=async v=>{const d=await new Promise((ok,no)=>{const r=indexedDB.open('dream-adhkar',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>ok(r.result);r.onerror=no});
  return new Promise((ok,no)=>{const t=d.transaction('t',v?'readwrite':'readonly').objectStore('t'),r=v?t.put(v,'pdf'):t.get('pdf');r.onsuccess=()=>ok(r.result);r.onerror=no})};
 const CDN='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/';
 let pdfjs=null;const lib=async()=>{if(!pdfjs){pdfjs=await import(CDN+'legacy/build/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=CDN+'legacy/build/pdf.worker.min.mjs'}};
 const picker=el('input');picker.type='file';picker.accept='application/pdf';picker.hidden=true;p.append(picker);
-picker.onchange=async()=>{const f=picker.files[0];picker.value='';if(!f)return;try{await file(f)}catch(e){alert('Couldn’t keep the book on this device.');return}doc=null;has=true;draw();show()};
+picker.onchange=async()=>{const f=picker.files[0];picker.value='';if(!f)return;try{await file(f)}catch(e){alert('Couldn’t keep the book on this device.');return}doc=null;hosted=false;has=true;draw();show()};
 async function show(){const box=reader.querySelector('.page');if(!box||!view)return;const mine=++job,choose=t=>btn(t,()=>picker.click());
- try{if(!doc){const f=await file();if(mine!==job)return;if(!f){box.replaceChildren(el('p','To read here, choose your copy of the book (PDF). You only do this once on this device.'),choose('📂 Choose the book PDF'));return}
-   box.replaceChildren(el('small','Opening the book…'));await lib();doc=await pdfjs.getDocument({data:await f.arrayBuffer(),wasmUrl:CDN+'wasm/',standardFontDataUrl:CDN+'standard_fonts/'}).promise}
+ try{if(!doc){const f=hosted?null:await file();if(mine!==job)return;if(!hosted&&!f){box.replaceChildren(el('p','To read here, choose your copy of the book (PDF). You only do this once on this device.'),choose('📂 Choose the book PDF'));return}
+   box.replaceChildren(el('small','Opening the book…'));await lib();doc=await pdfjs.getDocument({...(hosted?{url:'adhkar.pdf'}:{data:await f.arrayBuffer()}),wasmUrl:CDN+'wasm/',standardFontDataUrl:CDN+'standard_fonts/'}).promise}
   const pg=await doc.getPage(Math.min(doc.numPages,page+OFFSET));if(mine!==job)return;const vp=pg.getViewport({scale:1}),big=pg.getViewport({scale:Math.min(1200,(box.clientWidth||360)*(devicePixelRatio||1))/vp.width}),c=el('canvas');c.width=big.width;c.height=big.height;
   await pg.render({canvas:c,viewport:big}).promise;if(mine!==job)return;c.setAttribute('role','img');c.setAttribute('aria-label','Book page '+page);
   const nav=el('div',undefined,'picks'),turn=(t,n)=>{const b=btn(t,()=>{page+=n;read()});b.disabled=page+n<pages[view-1]||page+n>lastPage(view);return b};
-  nav.append(turn('➡ Previous page',-1),turn('Next page ⬅',1));box.replaceChildren(el('small','Book page '+page),c,nav,choose('📂 Change book file'))}
+  nav.append(turn('➡ Previous page',-1),turn('Next page ⬅',1));box.replaceChildren(el('small','Book page '+page),c,nav);if(!hosted)box.append(choose('📂 Change book file'))}
  catch(e){if(mine===job)box.replaceChildren(el('p','⚠️ Couldn’t open the book. Check the internet, or choose the PDF again.'),btn('Try again',show),choose('📂 Choose the book PDF'))}}
 const open=n=>{view=n;page=pages[n-1];draw();read();reader.scrollIntoView({behavior:'smooth'})};
 function read(){job++;if(!view){reader.replaceChildren();return}const v=data(),card=el('div',undefined,'topic'),tools=el('div',undefined,'picks'),title=el('h3','['+view.toLocaleString('ar-EG')+'] '+titles[view-1],'rtl');
@@ -923,7 +923,9 @@ function draw(){
  const reset=btn('🪄 Reset',()=>{if(sure(event)){s.adhkar={};view=null;save();draw();read()}});reset.className='reset';
  kids.push(el('p','Finish in:'),days,el('p',left?daily()+(daily()===1?' page daily':' pages daily'):'🎉 All topics done!','daily'),el('p','✅ Read: '+done+' topics · 🏅 Memorised: '+memo),reset);plan.replaceChildren(...kids)}
 let owner=s;const old=render;render=()=>{old();if(owner!==s){owner=s;view=null;read()}draw()};render();
-file().then(f=>!!f,()=>false).then(found=>{has=has||found;draw()});
+// use adhkar.pdf from the site if it is there, otherwise a copy saved on this device
+fetch('adhkar.pdf',{method:'HEAD'}).then(r=>r.ok&&(r.headers.get('content-type')||'').includes('pdf'),()=>false)
+.then(async online=>{if(has)return;hosted=online;has=online||await file().then(f=>!!f,()=>false);draw();if(view)show()});
 })();
 </script>
 </body></html>
